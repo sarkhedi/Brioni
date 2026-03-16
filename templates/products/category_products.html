@@ -1,0 +1,1203 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Brioni | {{ category_name }}{% endblock %}
+
+{% block content %}
+
+{% include 'includes/page_header.html' with title=category_name subtitle="Category collection" %}
+
+<style>
+    :root {
+        /* Brioni Italian Luxury - Quiet Elegance Palette */
+        --bg-color: #FFFFFF;
+        --section-alt: #F5F2EE;
+        --text-color: #1A1A1A;
+        --text-muted: #6B6560;
+        --accent-color: #D0C8BE;
+        --button-bg: #1A1A1A;
+        --button-text: #FFFFFF;
+        --button-hover: #2C2825;
+        --card-bg: #FFFFFF;
+        --border-color: #E8E2DB;
+        --header-bg: #FFFFFF;
+        --header-text: #1A1A1A;
+        --input-bg: #FFFFFF;
+        --charcoal: #1A1A1A;
+        --gold: #D0C8BE;
+        --off-white: #F5F2EE;
+        --white: #FFFFFF;
+        --font-main: 'Josefin Sans', sans-serif;
+    }
+
+    /* Filter Styles */
+    .filter-container {
+        display: flex;
+        gap: 40px;
+        margin-top: 20px;
+    }
+
+    .filter-sidebar {
+        width: 280px;
+        flex-shrink: 0;
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 25px;
+        border: 1px solid var(--border-color);
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+    }
+
+    .filter-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .filter-header h3 {
+        font-size: 18px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 0;
+        color: var(--text-color);
+    }
+
+    .filter-clear {
+        font-size: 12px;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+
+    .filter-clear:hover {
+        color: var(--charcoal);
+    }
+
+    .filter-section {
+        margin-bottom: 25px;
+    }
+
+    .filter-section-title {
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 15px;
+        color: var(--text-color);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .filter-section-title i {
+        font-size: 12px;
+        transition: transform 0.3s;
+    }
+
+    .filter-section.collapsed .filter-section-title i {
+        transform: rotate(-90deg);
+    }
+
+    .filter-section.collapsed .filter-options {
+        display: none;
+    }
+
+    .filter-options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-height: 250px;
+        overflow-y: auto;
+        padding-right: 5px;
+    }
+
+    .filter-options::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .filter-options::-webkit-scrollbar-track {
+        background: var(--section-alt);
+        border-radius: 2px;
+    }
+
+    .filter-options::-webkit-scrollbar-thumb {
+        background: var(--accent-color);
+        border-radius: 2px;
+    }
+
+    .filter-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        font-size: 14px;
+        color: var(--text-muted);
+        transition: 0.3s;
+    }
+
+    .filter-checkbox:hover {
+        color: var(--text-color);
+    }
+
+    .filter-checkbox input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--border-color);
+        border-radius: 4px;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.3s;
+        flex-shrink: 0;
+    }
+
+    .filter-checkbox input[type="checkbox"]:checked {
+        background: var(--charcoal);
+        border-color: var(--charcoal);
+    }
+
+    .filter-checkbox input[type="checkbox"]:checked::after {
+        content: '\f00c';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 10px;
+    }
+
+    .price-range-container {
+        padding: 10px 0;
+    }
+
+    .price-inputs {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .price-input-group {
+        flex: 1;
+    }
+
+    .price-input-group label {
+        font-size: 11px;
+        color: var(--text-muted);
+        display: block;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+    }
+
+    .price-input-group input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: var(--font-main);
+        transition: 0.3s;
+        box-sizing: border-box;
+    }
+
+    .price-input-group input:focus {
+        outline: none;
+        border-color: var(--charcoal);
+    }
+
+    .price-separator {
+        color: var(--text-muted);
+        font-size: 14px;
+        padding-top: 20px;
+    }
+
+    .color-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .color-option {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        cursor: pointer;
+        position: relative;
+        border: 2px solid transparent;
+        transition: all 0.3s;
+    }
+
+    .color-option:hover {
+        transform: scale(1.1);
+    }
+
+    .color-option.active {
+        border-color: var(--charcoal);
+        box-shadow: 0 0 0 2px white, 0 0 0 4px var(--charcoal);
+    }
+
+    .color-option input {
+        display: none;
+    }
+
+    .sort-dropdown {
+        position: relative;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .sort-select {
+        padding: 12px 40px 12px 20px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: var(--font-main);
+        background: white;
+        cursor: pointer;
+        appearance: none;
+        min-width: 200px;
+        transition: 0.3s;
+    }
+
+    .sort-select:focus {
+        outline: none;
+        border-color: var(--charcoal);
+    }
+
+    .sort-dropdown::after {
+        content: '\f107';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: var(--text-muted);
+    }
+
+    .active-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .active-filter-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        background: var(--section-alt);
+        border-radius: 20px;
+        font-size: 12px;
+        color: var(--text-color);
+    }
+
+    .active-filter-tag button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text-muted);
+        padding: 0;
+        font-size: 12px;
+        transition: 0.3s;
+    }
+
+    .active-filter-tag button:hover {
+        color: var(--charcoal);
+    }
+
+    .products-section {
+        flex: 1;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 30px;
+    }
+
+    .product-grid .product-card.loading {
+        opacity: 0.5;
+        transform: translateY(10px);
+    }
+
+    .mobile-filter-toggle {
+        display: none;
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--charcoal);
+        color: white;
+        padding: 15px 30px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        z-index: 1000;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s;
+        border: none;
+        font-family: var(--font-main);
+    }
+
+    .mobile-filter-toggle:hover {
+        background: var(--button-hover);
+        transform: translateX(-50%) translateY(-2px);
+    }
+
+    .mobile-filter-toggle i {
+        margin-right: 8px;
+    }
+
+    .results-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .results-count {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+
+    .results-count strong {
+        color: var(--text-color);
+    }
+
+    @media (max-width: 1024px) {
+        .filter-sidebar {
+            width: 250px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .filter-container {
+            flex-direction: column;
+        }
+
+        .filter-sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: 100vh;
+            z-index: 9999;
+            border-radius: 0;
+            overflow-y: auto;
+            padding-bottom: 100px;
+            transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .filter-sidebar.active {
+            left: 0;
+        }
+
+        .filter-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9998;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .filter-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .mobile-filter-toggle {
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-close-mobile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            background: var(--section-alt);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--text-color);
+            z-index: 10000;
+        }
+
+        .filter-close-mobile:hover {
+            background: var(--accent-color);
+            color: var(--white);
+        }
+
+        .sort-dropdown {
+            justify-content: flex-start;
+        }
+    }
+
+    .shop-section {
+        padding: 80px 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .category-info {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .category-info h2 {
+        font-size: 28px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-weight: 300;
+        margin-bottom: 15px;
+    }
+
+    .category-info p {
+        color: #888;
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .product-card {
+        background: #fff;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    .product-img-wrapper {
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 25px;
+        background: #f8f8f8;
+        width: 100%;
+        height: 600px;
+        aspect-ratio: unset;
+        border: 1px solid var(--border-color);
+    }
+
+    .product-img-wrapper > a {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .product-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        display: block;
+        transition: transform 1.2s;
+    }
+
+    .product-card:hover .product-img-wrapper img {
+        transform: scale(1.1);
+    }
+
+    .product-actions {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.4s;
+        z-index: 5;
+    }
+
+    .product-card:hover .product-actions {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .product-actions .action-btn {
+        width: 45px;
+        height: 45px;
+        background: var(--card-bg);
+        color: var(--button-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+    }
+
+    .product-actions .action-btn:hover {
+        background: var(--button-bg);
+        color: var(--white);
+    }
+
+    .product-info {
+        text-align: center;
+    }
+
+    .product-cat {
+        display: block;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--accent-color);
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .product-title {
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+        font-weight: 400;
+    }
+
+    .product-title a {
+        color: #000 !important;
+        text-decoration: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transition: 0.3s;
+    }
+
+    .product-title a:hover {
+        color: #000;
+    }
+
+    .product-price {
+        font-size: 16px;
+        font-weight: 600;
+        color: #000;
+    }
+
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 120px 0;
+    }
+
+    .empty-state i {
+        font-size: 60px;
+        color: #eee;
+        margin-bottom: 30px;
+    }
+
+    .btn-browse {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 15px 40px;
+        background: var(--button-bg);
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 12px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-browse:hover {
+        background: var(--button-hover);
+        transform: translateY(-3px);
+    }
+
+    .pagination-wrap {
+        margin-top: 80px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .page-num {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border-color);
+        font-size: 14px;
+        color: var(--text-color);
+        transition: 0.3s;
+        text-decoration: none;
+    }
+
+    .page-num.active {
+        background: var(--button-bg);
+        color: var(--white);
+        border-color: var(--button-bg);
+    }
+
+    .page-num:hover:not(.active) {
+        border-color: var(--charcoal);
+        color: var(--charcoal);
+    }
+</style>
+
+<section class="shop-section">
+    <div class="category-info">
+        <h2>{{ category_name }} Collection</h2>
+        <p>{{ product_count }} Curated Items Found</p>
+    </div>
+
+    <div class="filter-container">
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar" id="filterSidebar">
+            <button class="filter-close-mobile" id="filterCloseMobileBtn" aria-label="Close filter">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="filter-header">
+                <h3><i class="fas fa-filter" style="margin-right: 10px;"></i>Filters</h3>
+                <a href="#" class="filter-clear" id="clearAllFilters">Clear All</a>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-section">
+                <div class="filter-section-title">
+                    Category <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-options" id="categoryFilters">
+                    {% for c in filter_categories %}
+                    <label class="filter-checkbox">
+                        <input type="checkbox" name="category" value="{{ c.slug }}">
+                        <span>{{ c.category_name }}</span>
+                    </label>
+                    {% empty %}
+                    <div style="color:#888; font-size:12px;">No categories available</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="filter-section">
+                <div class="filter-section-title">
+                    Price Range <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-options">
+                    <div class="price-range-container">
+                        <div class="price-inputs">
+                            <div class="price-input-group">
+                                <label>Min</label>
+                                <input type="number" id="minPrice" placeholder="0" min="0">
+                            </div>
+                            <span class="price-separator">-</span>
+                            <div class="price-input-group">
+                                <label>Max</label>
+                                <input type="number" id="maxPrice" placeholder="10000" min="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Size Filter -->
+            <div class="filter-section">
+                <div class="filter-section-title">
+                    Size <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-options">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" name="size" value="S">
+                        <span>Small (S)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" name="size" value="M">
+                        <span>Medium (M)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" name="size" value="L">
+                        <span>Large (L)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" name="size" value="XL">
+                        <span>Extra Large (XL)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" name="size" value="XXL">
+                        <span>XXL</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Color Filter -->
+            <div class="filter-section">
+                <div class="filter-section-title">
+                    Color <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-options">
+                    <div class="color-options" id="colorFilters">
+                        <label class="color-option" style="background-color: #000000;" title="Black">
+                            <input type="checkbox" name="color" value="black">
+                        </label>
+                        <label class="color-option" style="background-color: #FFFFFF; border: 1px solid #ddd;"
+                            title="White">
+                            <input type="checkbox" name="color" value="white">
+                        </label>
+                        <label class="color-option" style="background-color: #000080;" title="Navy">
+                            <input type="checkbox" name="color" value="navy">
+                        </label>
+                        <label class="color-option" style="background-color: #808080;" title="Grey">
+                            <input type="checkbox" name="color" value="grey">
+                        </label>
+                        <label class="color-option" style="background-color: #8b4513;" title="Brown">
+                            <input type="checkbox" name="color" value="brown">
+                        </label>
+                        <label class="color-option" style="background-color: #f5f5dc;" title="Beige">
+                            <input type="checkbox" name="color" value="beige">
+                        </label>
+                        <label class="color-option" style="background-color: #0000FF;" title="Blue">
+                            <input type="checkbox" name="color" value="blue">
+                        </label>
+                        <label class="color-option" style="background-color: #008000;" title="Green">
+                            <input type="checkbox" name="color" value="green">
+                        </label>
+                        <label class="color-option" style="background-color: #FF0000;" title="Red">
+                            <input type="checkbox" name="color" value="red">
+                        </label>
+                        <label class="color-option" style="background-color: #ffa500;" title="Orange">
+                            <input type="checkbox" name="color" value="orange">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Filter removed -->
+        </aside>
+
+        <!-- Filter Overlay -->
+        <div class="filter-overlay" id="filterOverlay"></div>
+
+        <!-- Products Section -->
+        <div class="products-section">
+            <!-- Sort Dropdown -->
+            <div class="sort-dropdown">
+                <select class="sort-select" id="sortSelect">
+                    <option value="newest">Newest First</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="price_low">Price: Low to High</option>
+                    <option value="price_high">Price: High to Low</option>
+                </select>
+            </div>
+
+            <!-- Results Info -->
+            <div class="results-info">
+                <span class="results-count">Showing <strong id="resultsCount">{{ product_count }}</strong>
+                    products</span>
+            </div>
+
+            <!-- Active Filters Tags -->
+            <div class="active-filters" id="activeFilters"></div>
+
+            <!-- Products Grid -->
+            <div class="product-grid" id="productsGrid">
+                {% if products %}
+                {% for product in products %}
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <a href="{{ product.get_url }}">
+                            {% with first_image=product.images.first %}
+                            {% if first_image %}
+                            <img src="{{ first_image.image.url }}"
+                                alt="{{ first_image.alt_text|default:product.name }}">
+                            {% elif product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                            <img src="{% static 'images/placeholder-product.jpg' %}" alt="Placeholder">
+                            {% endif %}
+                            {% endwith %}
+                        </a>
+                        <div class="product-actions">
+                            <a href="{% url 'add_to_wishlist' product.id %}" class="action-btn" title="Wishlist">
+                                <i class="far fa-heart"></i>
+                            </a>
+                            <a href="{{ product.get_url }}" class="action-btn" title="Quick View">
+                                <i class="far fa-eye"></i>
+                            </a>
+                            <a href="{% url 'add_cart' product.id %}" class="action-btn" title="Add to Bag">
+                                <i class="fas fa-shopping-bag"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">{{ product.category.category_name }}</span>
+                        <h3 class="product-title">
+                            <a href="{{ product.get_url }}" style="color: inherit; text-decoration: none;">{{
+                                product.name }}</a>
+                        </h3>
+                        <div class="product-price">₹{{ product.price }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-layer-group"></i>
+                    <h3 style="font-size: 24px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">No
+                        items found</h3>
+                    <p style="color: #888;">This collection is currently being updated. Please check back later.</p>
+                    <a href="{% url 'product_list' %}" class="btn-browse">Explore All Products</a>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if products.has_other_pages %}
+            <div class="pagination-wrap" id="paginationContainer">
+                {% if products.has_previous %}
+                <a href="?page={{ products.previous_page_number }}" class="page-num"
+                    data-page="{{ products.previous_page_number }}"><i class="fas fa-chevron-left"></i></a>
+                {% endif %}
+
+                {% for i in products.paginator.page_range %}
+                {% if products.number == i %}
+                <span class="page-num active">{{ i }}</span>
+                {% else %}
+                <a href="?page={{ i }}" class="page-num" data-page="{{ i }}">{{ i }}</a>
+                {% endif %}
+                {% endfor %}
+
+                {% if products.has_next %}
+                <a href="?page={{ products.next_page_number }}" class="page-num"
+                    data-page="{{ products.next_page_number }}"><i class="fas fa-chevron-right"></i></a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Mobile Filter Toggle Button -->
+<button class="mobile-filter-toggle" id="mobileFilterToggle">
+    <i class="fas fa-filter"></i> Filters
+</button>
+
+<script>
+    (function () {
+        const filterSidebar = document.getElementById('filterSidebar');
+        const filterOverlay = document.getElementById('filterOverlay');
+        const mobileFilterToggle = document.getElementById('mobileFilterToggle');
+        const productsGrid = document.getElementById('productsGrid');
+        const resultsCount = document.getElementById('resultsCount');
+        const activeFilters = document.getElementById('activeFilters');
+        const sortSelect = document.getElementById('sortSelect');
+        const minPriceInput = document.getElementById('minPrice');
+        const maxPriceInput = document.getElementById('maxPrice');
+        const clearAllFilters = document.getElementById('clearAllFilters');
+
+        let currentFilters = {
+            category: [],
+            size: [],
+            color: [],
+            min_price: '',
+            max_price: '',
+            sort: 'newest',
+            page: 1
+        };
+
+        const categorySlug = '{{ category_obj.slug|default:"" }}';
+
+        if (mobileFilterToggle) {
+            mobileFilterToggle.addEventListener('click', () => {
+                filterSidebar.classList.add('active');
+                filterOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        if (filterOverlay) {
+            filterOverlay.addEventListener('click', closeMobileFilter);
+        }
+
+        document.getElementById('filterCloseMobileBtn')?.addEventListener('click', closeMobileFilter);
+
+        function closeMobileFilter() {
+            filterSidebar.classList.remove('active');
+            filterOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.filter-section-title').forEach(title => {
+            title.addEventListener('click', () => {
+                title.parentElement.classList.toggle('collapsed');
+            });
+        });
+
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', () => {
+                const checkbox = option.querySelector('input');
+                checkbox.checked = !checkbox.checked;
+                option.classList.toggle('active', checkbox.checked);
+                applyFilters();
+            });
+        });
+
+        document.querySelectorAll('.filter-checkbox input').forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                applyFilters();
+            });
+        });
+
+        let priceTimeout;
+        minPriceInput.addEventListener('input', () => {
+            clearTimeout(priceTimeout);
+            priceTimeout = setTimeout(applyFilters, 500);
+        });
+        maxPriceInput.addEventListener('input', () => {
+            clearTimeout(priceTimeout);
+            priceTimeout = setTimeout(applyFilters, 500);
+        });
+
+        sortSelect.addEventListener('change', () => {
+            currentFilters.sort = sortSelect.value;
+            currentFilters.page = 1;
+            fetchFilteredProducts();
+            updateURL();
+        });
+
+        clearAllFilters.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelectorAll('.filter-checkbox input').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('active'));
+            minPriceInput.value = '';
+            maxPriceInput.value = '';
+            currentFilters = {
+                category: [],
+                size: [],
+                color: [],
+                min_price: '',
+                max_price: '',
+                sort: sortSelect.value,
+                page: 1
+            };
+            fetchFilteredProducts();
+            updateURL();
+        });
+
+        function applyFilters() {
+            currentFilters.category = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+            currentFilters.size = Array.from(document.querySelectorAll('input[name="size"]:checked')).map(cb => cb.value);
+            currentFilters.color = Array.from(document.querySelectorAll('input[name="color"]:checked')).map(cb => cb.value);
+            currentFilters.min_price = minPriceInput.value;
+            currentFilters.max_price = maxPriceInput.value;
+            currentFilters.page = 1;
+
+            fetchFilteredProducts();
+            updateURL();
+            updateActiveFilterTags();
+        }
+
+        function updateActiveFilterTags() {
+            let html = '';
+            currentFilters.category.forEach(cat => {
+                html += `<span class="active-filter-tag">${cat} <button onclick="removeFilter('category', '${cat}')"><i class="fas fa-times"></i></button></span>`;
+            });
+            currentFilters.size.forEach(size => {
+                html += `<span class="active-filter-tag">Size: ${size} <button onclick="removeFilter('size', '${size}')"><i class="fas fa-times"></i></button></span>`;
+            });
+            currentFilters.color.forEach(color => {
+                html += `<span class="active-filter-tag">${color} <button onclick="removeFilter('color', '${color}')"><i class="fas fa-times"></i></button></span>`;
+            });
+            // brand tags removed
+            if (currentFilters.min_price || currentFilters.max_price) {
+                html += `<span class="active-filter-tag">₹${currentFilters.min_price || '0'} - ₹${currentFilters.max_price || 'Any'} <button onclick="clearPriceFilter()"><i class="fas fa-times"></i></button></span>`;
+            }
+            activeFilters.innerHTML = html;
+
+            if (window.innerWidth <= 768) {
+                closeMobileFilter();
+            }
+        }
+
+        window.removeFilter = function (type, value) {
+            if (type === 'color') {
+                document.querySelector(`.color-option input[value="${value}"]`).checked = false;
+                document.querySelector(`.color-option input[value="${value}"]`).parentElement.classList.remove('active');
+            } else {
+                document.querySelector(`input[name="${type}"][value="${value}"]`).checked = false;
+            }
+            applyFilters();
+        };
+
+        window.clearPriceFilter = function () {
+            minPriceInput.value = '';
+            maxPriceInput.value = '';
+            applyFilters();
+        };
+
+        function updateURL() {
+            const params = new URLSearchParams();
+            if (currentFilters.category.length) params.set('category', currentFilters.category.join(','));
+            if (currentFilters.size.length) params.set('size', currentFilters.size.join(','));
+            if (currentFilters.color.length) params.set('color', currentFilters.color.join(','));
+            // brand param removed
+            if (currentFilters.min_price) params.set('min_price', currentFilters.min_price);
+            if (currentFilters.max_price) params.set('max_price', currentFilters.max_price);
+            if (currentFilters.sort !== 'newest') params.set('sort', currentFilters.sort);
+            if (currentFilters.page > 1) params.set('page', currentFilters.page);
+
+            const newURL = params.toString() ? `${window.location.pathname}?${params.toString()}` : window.location.pathname;
+            window.history.pushState({}, '', newURL);
+        }
+
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('category')) {
+                params.get('category').split(',').forEach(cat => {
+                    const cb = document.querySelector(`input[name="category"][value="${cat}"]`);
+                    if (cb) cb.checked = true;
+                });
+            }
+            if (params.has('size')) {
+                params.get('size').split(',').forEach(size => {
+                    const cb = document.querySelector(`input[name="size"][value="${size}"]`);
+                    if (cb) cb.checked = true;
+                });
+            }
+            if (params.has('color')) {
+                params.get('color').split(',').forEach(color => {
+                    const cb = document.querySelector(`.color-option input[value="${color}"]`);
+                    if (cb) {
+                        cb.checked = true;
+                        cb.parentElement.classList.add('active');
+                    }
+                });
+            }
+            // brand load removed
+            if (params.has('min_price')) minPriceInput.value = params.get('min_price');
+            if (params.has('max_price')) maxPriceInput.value = params.get('max_price');
+            if (params.has('sort')) {
+                sortSelect.value = params.get('sort');
+                currentFilters.sort = params.get('sort');
+            }
+            if (params.has('page')) currentFilters.page = parseInt(params.get('page'));
+
+            currentFilters.category = params.get('category') ? params.get('category').split(',') : [];
+            currentFilters.size = params.get('size') ? params.get('size').split(',') : [];
+            currentFilters.color = params.get('color') ? params.get('color').split(',') : [];
+            // brand state removed
+            currentFilters.min_price = params.get('min_price') || '';
+            currentFilters.max_price = params.get('max_price') || '';
+
+            updateActiveFilterTags();
+        }
+
+        function fetchFilteredProducts() {
+            productsGrid.classList.add('loading');
+
+            const params = new URLSearchParams();
+            currentFilters.category.forEach(cat => params.append('category[]', cat));
+            currentFilters.size.forEach(size => params.append('size[]', size));
+            currentFilters.color.forEach(color => params.append('color[]', color));
+            if (currentFilters.min_price) params.set('min_price', currentFilters.min_price);
+            if (currentFilters.max_price) params.set('max_price', currentFilters.max_price);
+            params.set('sort', currentFilters.sort);
+            params.set('page', currentFilters.page);
+            if (categorySlug) params.set('category_slug', categorySlug);
+
+            fetch(`/store/filter/?${params.toString()}`)
+                .then(response => response.json())
+                .then(data => {
+                    renderProducts(data.products);
+                    resultsCount.textContent = data.count;
+
+                    const paginationContainer = document.getElementById('paginationContainer');
+                    if (paginationContainer) {
+                        if (data.pagination_html) {
+                            paginationContainer.innerHTML = data.pagination_html;
+                            attachPaginationEvents();
+                        } else {
+                            paginationContainer.innerHTML = '';
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Filter error:', error);
+                })
+                .finally(() => {
+                    productsGrid.classList.remove('loading');
+                });
+        }
+
+        function renderProducts(products) {
+            if (!products.length) {
+                productsGrid.innerHTML = `
+                <div class="empty-state" style="grid-column: 1/-1;">
+                    <i class="fas fa-search" style="font-size: 48px; color: var(--accent-color); margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 10px;">No products found</h3>
+                    <p style="color: var(--text-muted);">Try adjusting your filters to find what you're looking for.</p>
+                </div>
+            `;
+                return;
+            }
+
+            productsGrid.innerHTML = products.map(product => `
+            <div class="product-card">
+                <div class="product-img-wrapper" style="height:600px; overflow:hidden;">
+                    <a href="${product.url}" style="display:block; width:100%; height:100%;">
+                        ${product.image 
+                            ? `<img src="${product.image}" alt="${product.name}" style="width:100%; height:100%; object-fit:cover; object-position:center center; display:block;">` 
+                            : `<img src="{% static 'images/placeholder-product.jpg' %}" alt="Placeholder" style="width:100%; height:100%; object-fit:cover; object-position:center center; display:block;">`}
+                    </a>
+                    <div class="product-actions">
+                            <a href="/store/wishlist/add/${product.id}/" class="action-btn" title="Wishlist"><i class="far fa-heart"></i></a>
+                            <a href="/cart/add_cart/${product.id}/" class="action-btn" title="Add to Bag"><i class="fas fa-shopping-bag"></i></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-cat">${product.category}</span>
+                    <h3 class="product-title">
+                        <a href="${product.url}" style="color: inherit; text-decoration: none;">${product.name}</a>
+                    </h3>
+                    <div class="product-price">₹${product.price}</div>
+                </div>
+            </div>
+        `).join('');
+        }
+
+        function attachPaginationEvents() {
+            document.querySelectorAll('.page-num[data-page]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    currentFilters.page = parseInt(link.dataset.page);
+                    fetchFilteredProducts();
+                    updateURL();
+                    window.scrollTo({ top: productsGrid.offsetTop - 100, behavior: 'smooth' });
+                });
+            });
+        }
+
+        loadFromURL();
+
+        // Always fetch filtered products on load to ensure proper state
+        fetchFilteredProducts();
+    })();
+</script>
+
+{% endblock %}

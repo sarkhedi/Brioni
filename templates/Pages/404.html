@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Page Not Found | Brioni{% endblock %}
+
+{% block css %}
+<style>
+   /* Spotlight 404 Page Styling */
+   .error-page-container {
+      position: relative;
+      width: 100%;
+      height: 85vh;
+      /* Occupy most of the screen */
+      background-color: #050505;
+      /* Deep black */
+      overflow: hidden;
+      cursor: none;
+      /* Hide default cursor for immersion */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+   }
+
+   /* The hidden content layer */
+   .content-layer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: #fff;
+      pointer-events: none;
+      /* Let clicks pass through if needed, though button needs clicks */
+   }
+
+   /* Giant 404 Text */
+   .huge-text {
+      font-size: 25vw;
+      font-weight: 700;
+      line-height: 0.8;
+      letter-spacing: -10px;
+      color: #1a1a1a;
+      /* Dark gray by default */
+      position: relative;
+      transition: color 0.1s;
+      user-select: none;
+   }
+
+   /* When spotlight hits, these brighten */
+   .spotlight-active .huge-text {
+      color: #fff;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+   }
+
+   .error-msg {
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-top: -20px;
+      margin-bottom: 40px;
+      opacity: 0.3;
+      transition: opacity 0.3s;
+   }
+
+   .action-btn {
+      display: inline-block;
+      padding: 15px 40px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+      cursor: pointer;
+      /* Restore cursor for button */
+      pointer-events: auto;
+      opacity: 0.5;
+      transition: 0.3s;
+   }
+
+   .action-btn:hover {
+      background: #fff;
+      color: #000;
+      opacity: 1;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+   }
+
+   /* The Spotlight Effect */
+   .spotlight {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle 250px at var(--x, 50%) var(--y, 50%),
+            transparent 0%,
+            rgba(0, 0, 0, 0.98) 100%);
+      z-index: 5;
+      pointer-events: none;
+      /* Allow interaction with elements below if they are above the darkness? No, darkness is on top. */
+      /* Actually, to interact with button, darkness needs to pass events or button needs to be z-index higher. */
+   }
+
+   /* To make the button clickable, we put it ABOVE the spotlight, but then it's always illuminated? 
+       Design choice: Button is always faintly visible, or fully visible. 
+       Let's put button z-index 10, spotlight z-index 5. 
+       So button is "out of the dark". */
+
+   /* Floating Fashion Icons */
+   .floating-icon {
+      position: absolute;
+      color: #333;
+      font-size: 40px;
+      opacity: 0;
+      /* Hidden in dark */
+      transition: opacity 0.2s, transform 0.5s;
+      z-index: 2;
+   }
+
+   /* Custom Cursor Follower */
+   .cursor-glow {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 20;
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s;
+   }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="error-page-container" id="errorContainer">
+
+   <!-- Custom Cursor -->
+   <div class="cursor-glow" id="cursorGlow"></div>
+
+   <!-- Background Icons (Scattered) -->
+   <i class="fas fa-tshirt floating-icon" style="top: 20%; left: 20%; transform: rotate(-15deg);"></i>
+   <i class="fas fa-shoe-prints floating-icon"
+      style="top: 70%; left: 80%; font-size: 60px; transform: rotate(15deg);"></i>
+   <i class="fas fa-shopping-bag floating-icon" style="top: 80%; left: 25%; font-size: 30px;"></i>
+   <i class="fas fa-glasses floating-icon" style="top: 30%; right: 20%; font-size: 50px; transform: rotate(10deg);"></i>
+   <i class="fas fa-crown floating-icon" style="top: 15%; left: 60%; font-size: 20px;"></i>
+   <i class="fas fa-gem floating-icon" style="bottom: 30%; right: 40%; font-size: 35px;"></i>
+
+   <!-- Main Content -->
+   <div class="content-layer">
+      <div class="huge-text">404</div>
+      <div class="error-msg">Lost in the dark?</div>
+      <a href="{% url 'home' %}" class="action-btn">Return to Light</a>
+   </div>
+
+   <!-- Spotlight Overlay -->
+   <div class="spotlight"></div>
+
+</div>
+
+<script>
+   const container = document.getElementById('errorContainer');
+   const cursor = document.getElementById('cursorGlow');
+   const spotlight = document.querySelector('.spotlight');
+   const icons = document.querySelectorAll('.floating-icon');
+   const hugeText = document.querySelector('.huge-text');
+   const errorMsg = document.querySelector('.error-msg');
+
+   // Initial position center
+   let mouseX = window.innerWidth / 2;
+   let mouseY = window.innerHeight / 2;
+
+   // Smooth movement variables
+   let currentX = mouseX;
+   let currentY = mouseY;
+
+   document.addEventListener('mousemove', (e) => {
+      // Update target position
+      // Check if mouse is inside container? Or just window. 
+      // 404 page is full screen-ish.
+      mouseX = e.clientX;
+      mouseY = e.clientY - container.getBoundingClientRect().top; // Adjust for scroll/offset
+   });
+
+   // Animation Loop for smoothness
+   function animate() {
+      // Linear interpolation (lerp) for smooth spotlight delay
+      const ease = 0.15;
+      currentX += (mouseX - currentX) * ease;
+      currentY += (mouseY - currentY) * ease;
+
+      // Update Spotlight Gradient
+      spotlight.style.setProperty('--x', currentX + 'px');
+      spotlight.style.setProperty('--y', currentY + 'px');
+
+      // Update Cursor Element
+      cursor.style.left = currentX + 'px';
+      cursor.style.top = currentY + 'px';
+
+      // Reveal Logic (Simple distance check for icons)
+      icons.forEach(icon => {
+         const rect = icon.getBoundingClientRect();
+         const iconX = icon.offsetLeft + rect.width / 2;
+         const iconY = icon.offsetTop + rect.height / 2;
+
+         const dist = Math.hypot(currentX - iconX, currentY - iconY);
+
+         // Reveal radius 150px
+         if (dist < 180) {
+            icon.style.opacity = 1 - (dist / 180);
+            icon.style.transform = `scale(1.2) rotate(${Math.random() * 10 - 5}deg)`; // Subtle shake/pop
+         } else {
+            icon.style.opacity = 0.05; // Very faint in dark
+            icon.style.transform = 'scale(1)';
+         }
+      });
+
+      // Text reveal effect (if spotlight is near text center)
+      // Actually the radial gradient handles the background darkness reveal.
+      // We just need to make the text "glow" or interact.
+      // The text is under the spotlight overlay, so it gets revealed by transparency.
+      // But we want it to POP.
+
+      // Simple parallax for text
+      const xOffset = (window.innerWidth / 2 - currentX) / 20;
+      const yOffset = (window.innerHeight / 2 - currentY) / 20;
+      hugeText.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+
+      requestAnimationFrame(animate);
+   }
+
+   animate();
+
+   // Hover effect for button
+   const btn = document.querySelector('.action-btn');
+   btn.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(3)';
+      cursor.style.mixBlendMode = 'normal';
+      cursor.style.opacity = '0.3';
+   });
+   btn.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      cursor.style.mixBlendMode = 'difference';
+      cursor.style.opacity = '1';
+   });
+
+</script>
+{% endblock %}

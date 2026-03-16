@@ -1,0 +1,105 @@
+================================================================
+   BRIONI PROJECT - COLLEGE MA LAI JAVAVANI STEPS
+   PostgreSQL Database Sathe
+================================================================
+
+GHAR MA KARVA NA STEPS (Pendrive Tayar Karva)
+================================================
+
+STEP 1: SQLite db.sqlite3 File DELETE KARO
+------------------------------------------
+- D:\brioni folder open karo
+- "db.sqlite3" file find karo
+- DELETE kari do (hve zaruri nathi - PostgreSQL use kariye chiye)
+
+STEP 2: Database Backup Karo
+-----------------------------
+CMD/PowerShell open karo ane type karo:
+
+  pg_dump -U postgres -d brioni_db -f D:\brioni\brioni_db_backup.sql
+
+- Password puchhe to: brioni123
+- "brioni_db_backup.sql" file bani jaase D:\brioni ma
+
+STEP 3: Pendrive Ma Copy Karo
+------------------------------
+Aa command run karo (E: = tari pendrive):
+
+  xcopy D:\brioni E:\brioni /E /I /H
+
+- Badho project + brioni_db_backup.sql pendrive ma copy thai jaase
+
+================================================================
+
+COLLEGE MA KARVA NA STEPS
+================================================
+
+STEP 4: College PC Ma Folder Copy Karo
+----------------------------------------
+- Pendrive thi "brioni" folder College PC ma copy karo
+- Example: C:\brioni ya D:\brioni
+
+STEP 5: pgAdmin Ma Database Banavo
+------------------------------------
+- pgAdmin 4 open karo
+- Databases par Right-click karo
+- Create > Database click karo
+- Name: brioni_db
+- Save click karo
+
+STEP 6: Database Restore Karo
+-------------------------------
+CMD open karo ane type karo:
+
+  psql -U postgres -d brioni_db -f C:\brioni\brioni_db_backup.sql
+
+- Password puchhe to: college PC no postgres password nakho
+- Badho data restore thai jaase!
+
+STEP 7: Virtual Environment Banavo
+------------------------------------
+CMD ma type karo:
+
+  cd C:\brioni
+  python -m venv venv
+  venv\Scripts\activate
+  pip install -r requirements.txt
+
+STEP 8: Settings.py Check Karo
+--------------------------------
+- C:\brioni\brioni\settings.py open karo
+- DATABASES section check karo:
+
+  DATABASES = {
+      'default': {
+          'ENGINE': 'django.db.backends.postgresql',
+          'NAME': 'brioni_db',
+          'USER': 'postgres',
+          'PASSWORD': 'college_pc_no_password_yahan',
+          'HOST': 'localhost',
+          'PORT': '5432',
+      }
+  }
+
+- PASSWORD college PC no postgres password hovu joie!
+
+STEP 9: Server Start Karo
+---------------------------
+  python manage.py runserver
+
+Browser ma open karo:
+  http://127.0.0.1:8000
+
+================================================================
+
+IMPORTANT NOTES
+================================================
+
+1. College PC ma PostgreSQL install hovu joie
+2. settings.py ma PASSWORD college PC no postgres password nakho
+3. Jо port error aave to: python manage.py runserver 8080
+4. Jо migrate error aave to: python manage.py migrate
+
+================================================================
+   ALL THE BEST! 
+================================================================

@@ -1,0 +1,400 @@
+<footer class="main-footer">
+
+   <!-- ================= Newsletter ================= -->
+   <div class="footer-newsletter">
+      <div class="newsletter-left">
+         <h2>Newsletter</h2>
+         <p>
+            Stay in the loop with exclusive offers and updates. Subscribe to our
+            newsletter for the latest trends and promotions delivered straight to your inbox.
+         </p>
+      </div>
+
+      <div class="newsletter-right">
+         <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+            <button type="submit">SUBSCRIBE</button>
+         </form>
+
+         <div id="newsletterSuccess" class="newsletter-success">
+            Thank you for subscribing!
+         </div>
+      </div>
+   </div>
+
+   <div class="footer-divider"></div>
+
+   <!-- ================= Links / Brand ================= -->
+   <div class="footer-content">
+
+      <!-- Sitemap -->
+      <div class="footer-col">
+         <h4>Sitemap</h4>
+         <ul>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'blog' %}">The Journal</a></li>
+            <li><a href="{% url 'product_list' %}">Collections</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="/test-404/">Error</a></li>
+         </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="footer-col">
+         <h4>Company</h4>
+         <ul>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'blog' %}">The Journal</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'faq' %}">FAQs</a></li>
+         </ul>
+      </div>
+
+       <!-- Brand Center -->
+       <div class="footer-brand">
+          <h1>BRIONI</h1>
+          <p>
+             Brioni is a modern luxury eCommerce website designed
+             to help you create an impressive online store for your fashion business.
+          </p>
+       </div>
+
+      <!-- Shop -->
+      <div class="footer-col">
+         <h4>Shop</h4>
+         <ul>
+            <li><a href="{% url 'product_list' %}">Shop</a></li>
+            <li><a href="{% url 'product_list' %}">Product Single</a></li>
+            <li><a href="{% url 'checkout' %}">Checkout</a></li>
+            <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+         </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div class="footer-col">
+         <h4>Customer Service</h4>
+         <ul>
+            <li><a href="{% url 'faq' %}">FAQs</a></li>
+            <li><a href="{% url 'terms_conditions' %}">Terms & Condition</a></li>
+            <li><a href="{% url 'privacy_policy' %}">Return Policy</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+         </ul>
+      </div>
+
+   </div>
+
+   <!-- ================= Bottom Bar ================= -->
+   <div class="footer-bottom">
+      <p>&copy; {% now "Y" %} Brioni Luxury Store. All Rights Reserved.</p>
+
+      <a href="#" class="back-top" onclick="scrollToTop(event)" aria-label="Back to top">
+         <i class="fas fa-arrow-up"></i>
+      </a>
+   </div>
+
+   <!-- ================= CSS (same file) ================= -->
+    <style>
+       /* ── Footer uses its own dedicated dark tokens, independent of --header-bg ── */
+      .main-footer {
+         --ft-bg: #1A1A1A;
+         /* Near Black footer background */
+         --ft-text: #F5F2EE;
+         /* Warm Cream text              */
+         --ft-muted: rgba(245, 242, 238, 0.55);
+         /* muted lines  */
+         --ft-accent: #D0C8BE;
+         /* Soft Greige accent           */
+         --ft-hover: #FFFFFF;
+         /* White on hover               */
+
+         background: var(--ft-bg);
+         color: var(--ft-text);
+         padding: 70px 8% 30px;
+         margin-top: 40px;
+         font-family:'Josefin Sans', sans-serif;
+      }
+
+      /* ── Newsletter ── */
+      .footer-newsletter {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         gap: 40px;
+         flex-wrap: wrap;
+         padding-bottom: 50px;
+         border-bottom: 1px solid var(--ft-muted);
+         margin-bottom: 50px;
+      }
+
+      .newsletter-left {
+         max-width: 520px;
+      }
+
+      .footer-newsletter h2 {
+         font-size: 24px;
+         color: var(--ft-text);
+         margin: 0 0 12px;
+         font-weight: 300;
+         letter-spacing: 4px;
+         text-transform: uppercase;
+      }
+
+      .footer-newsletter p {
+         margin: 0;
+         line-height: 1.7;
+         color: var(--ft-muted);
+         font-size: 13.5px;
+      }
+
+      .newsletter-right {
+         flex: 1;
+         min-width: 320px;
+         max-width: 480px;
+      }
+
+      .newsletter-form {
+         display: flex;
+         width: 100%;
+         border: 1px solid var(--ft-muted);
+      }
+
+      .newsletter-form input {
+         flex: 1;
+         padding: 13px 16px;
+         background: transparent;
+         border: none;
+         outline: none;
+         color: var(--ft-text);
+         font-size: 13px;
+         font-family:'Josefin Sans', sans-serif;
+         letter-spacing: 0.5px;
+      }
+
+      .newsletter-form input::placeholder {
+         color: var(--ft-muted);
+      }
+
+      .newsletter-form button {
+         padding: 13px 24px;
+         border: none;
+         cursor: pointer;
+         background: var(--ft-text);
+         color: var(--ft-bg);
+         font-weight: 600;
+         letter-spacing: 2px;
+         text-transform: uppercase;
+         font-size: 11px;
+         transition: 0.25s;
+         font-family:'Josefin Sans', sans-serif;
+      }
+
+      .newsletter-form button:hover {
+         background: var(--ft-accent);
+         color: var(--ft-bg);
+      }
+
+      .newsletter-success {
+         display: none;
+         margin-top: 10px;
+         color: var(--ft-accent);
+         font-size: 13px;
+         letter-spacing: 0.5px;
+      }
+
+      /* ── No divider needed — newsletter already has border-bottom ── */
+      .footer-divider {
+         display: none;
+      }
+
+      /* ── Content Grid ── */
+      .footer-content {
+         display: grid;
+         grid-template-columns: repeat(5, 1fr);
+         gap: 40px 30px;
+         align-items: start;
+      }
+
+      .footer-col h4 {
+         color: var(--ft-text);
+         margin: 0 0 20px;
+         font-size: 11px;
+         letter-spacing: 3px;
+         text-transform: uppercase;
+         font-weight: 600;
+      }
+
+      .footer-col ul {
+         list-style: none;
+         padding: 0;
+         margin: 0;
+      }
+
+      .footer-col li {
+         margin: 0 0 10px;
+      }
+
+      .footer-col a {
+         color: var(--ft-muted);
+         text-decoration: none;
+         font-size: 13px;
+         transition: 0.2s;
+         letter-spacing: 0.3px;
+         display: inline-block;
+      }
+
+      .footer-col a:hover {
+         color: var(--ft-hover);
+         transform: translateX(4px);
+      }
+
+      /* ── Brand Center ── */
+      .footer-brand {
+         text-align: center;
+         padding: 0 20px;
+      }
+
+      .footer-brand h1 {
+         margin: 0 0 16px;
+         font-weight: 300;
+         color: var(--ft-text);
+         letter-spacing: 14px;
+         font-size: 30px;
+         text-transform: uppercase;
+      }
+
+      .footer-brand p {
+         margin: 0 0 24px;
+         line-height: 1.8;
+         color: var(--ft-muted);
+         font-size: 13px;
+      }
+
+      /* ── Social Icons ── */
+      .social-icons {
+         display: flex;
+         justify-content: center;
+         gap: 12px;
+      }
+
+      .social-icons a {
+         width: 38px;
+         height: 38px;
+         border-radius: 50%;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         border: 1px solid var(--ft-muted);
+         color: var(--ft-muted);
+         text-decoration: none;
+         font-size: 14px;
+         transition: 0.2s;
+      }
+
+      .social-icons a:hover {
+         border-color: var(--ft-text);
+         color: var(--ft-text);
+         transform: translateY(-3px);
+      }
+
+      /* ── Bottom Bar ── */
+      .footer-bottom {
+         margin-top: 50px;
+         padding-top: 20px;
+         border-top: 1px solid var(--ft-muted);
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         gap: 20px;
+         flex-wrap: wrap;
+      }
+
+      .footer-bottom p {
+         margin: 0;
+         color: var(--ft-muted);
+         font-size: 12px;
+         letter-spacing: 0.5px;
+      }
+
+      .back-top {
+         width: 38px;
+         height: 38px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         background: transparent;
+         border: 1px solid var(--ft-muted);
+         color: var(--ft-muted);
+         text-decoration: none;
+         border-radius: 4px;
+         transition: 0.2s;
+         font-size: 13px;
+      }
+
+      .back-top:hover {
+         background: var(--ft-text);
+         color: var(--ft-bg);
+         border-color: var(--ft-text);
+         transform: translateY(-2px);
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 1100px) {
+         .footer-content {
+            grid-template-columns: repeat(2, 1fr);
+         }
+
+         .footer-brand {
+            grid-column: 1 / -1;
+            margin-bottom: 30px;
+         }
+      }
+
+      @media (max-width: 600px) {
+         .main-footer {
+            padding: 50px 6% 25px;
+         }
+
+         .newsletter-form {
+            flex-direction: column;
+         }
+
+         .newsletter-form button {
+            width: 100%;
+         }
+
+         .footer-content {
+            grid-template-columns: 1fr;
+         }
+
+         .footer-brand h1 {
+            font-size: 26px;
+            letter-spacing: 10px;
+         }
+      }
+   </style>
+
+
+   <!-- ================= JS (same file) ================= -->
+   <script>
+      function scrollToTop(e) {
+         e.preventDefault();
+         window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function subscribeNewsletter(e) {
+         e.preventDefault();
+         const email = document.getElementById("newsletterEmail").value.trim();
+         if (!email) return;
+
+         const msg = document.getElementById("newsletterSuccess");
+         msg.style.display = "block";
+
+         // optional: clear input
+         document.getElementById("newsletterEmail").value = "";
+
+         // auto hide after 3s
+         setTimeout(() => { msg.style.display = "none"; }, 3000);
+      }
+   </script>
+
+</footer>

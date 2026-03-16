@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Track Order | Brioni</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;   /* Pure White primary background      */
+            --section-alt:   #F5F2EE;   /* Warm Cream alternate sections       */
+            --text-color:    #1A1A1A;   /* Near Black primary text             */
+            --text-muted:    #6B6560;   /* Warm Muted Gray secondary text      */
+            --accent-color:  #D0C8BE;   /* Soft Greige borders and accents     */
+            --button-bg:     #1A1A1A;   /* Dark button background              */
+            --button-text:   #FFFFFF;   /* White button text                   */
+            --button-hover:  #2C2825;   /* Deep Warm Brown-Black hover         */
+            --card-bg:       #FFFFFF;   /* Card backgrounds                    */
+            --border-color:  #E8E2DB;   /* Hairline border very light greige   */
+            --header-bg:     #FFFFFF;   /* Header background pure white        */
+            --header-text:   #1A1A1A;   /* Header text near black              */
+            --input-bg:      #FFFFFF;
+
+            /* Legacy aliases for backward compatibility */
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+
+            /* Typography */
+            --font-main:     'Josefin Sans', sans-serif;
+        }
+
+
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            margin: 0;
+            font-family:'Josefin Sans', sans-serif;
+        }
+
+        .track-wrapper {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h2 {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 400;
+            margin-bottom: 40px;
+        }
+
+        .track-form {
+            background: #fafafa;
+            padding: 40px;
+            border: 1px solid #eee;
+            margin-bottom: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            font-family:'Josefin Sans', sans-serif;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .btn-track {
+            background: var(--button-bg);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-track:hover {
+            background: var(--button-hover);
+        }
+
+        .order-status-box {
+            text-align: left;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .status-badge {
+            background: var(--button-bg);
+            color: #fff;
+            padding: 5px 15px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .order-products {
+            margin-top: 20px;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .error-msg {
+            color: #d9534f;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'includes/header.html' %}
+
+    <div class="track-wrapper">
+        <h2>Track Your Order</h2>
+        <p>Enter your order number to track its status.</p>
+        <br>
+
+        <div class="track-form">
+            {% if error %}
+            <p class="error-msg">{{ error }}</p>
+            {% endif %}
+            <form action="{% url 'track_order' %}" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" name="order_number" placeholder="Order Number (e.g. 202501181)"
+                        class="form-control" required>
+                </div>
+                <button type="submit" class="btn-track">Track Now</button>
+            </form>
+        </div>
+
+        {% if order %}
+        <div class="order-status-box">
+            <div class="status-header">
+                <div>
+                    <span style="font-size: 12px; color: #888; text-transform: uppercase;">Order Number</span>
+                    <p style="font-size: 18px; font-weight: bold;">#{{ order.order_number }}</p>
+                </div>
+                <div>
+                    <span class="status-badge">{{ order.status }}</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <p><strong>Customer:</strong> {{ order.first_name }} {{ order.last_name }}</p>
+                <p><strong>Date:</strong> {{ order.created_at|date:"d M Y" }}</p>
+                <p><strong>Shipping Address:</strong> {{ order.address_line_1 }}, {{ order.city }}, {{ order.state }},
+                    {{ order.country }}</p>
+
+
+                <div style="margin-top: 20px; height: 300px; width: 100%; border: 1px solid #eee;">
+                    <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
+                        src="https://maps.google.com/maps?q={{ order.city }}, {{ order.country }}&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                    </iframe>
+                </div>
+            </div>
+
+
+            <div class="order-products">
+                <h4 style="text-transform: uppercase; font-size: 13px; letter-spacing: 1px; margin-bottom: 15px;">Items
+                    in this order</h4>
+                {% for item in order_products %}
+                <div class="product-item">
+                    <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+                    <span>₹{{ item.product_price }}</span>
+                </div>
+                {% endfor %}
+                <div class="product-item" style="border-top: 1px solid #eee; margin-top: 10px; font-weight: bold;">
+                    <span>Grand Total</span>
+                    <span>₹{{ order.order_total }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% include 'includes/footer.html' %}
+
+</body>
+
+</html>

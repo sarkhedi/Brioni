@@ -1,0 +1,292 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}The Journal | Brioni{% endblock %}
+
+{% block content %}
+
+{% include 'includes/page_header.html' with title="The Journal" subtitle="Blog" %}
+
+<style>
+    :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;   /* Pure White primary background      */
+            --section-alt:   #F5F2EE;   /* Warm Cream alternate sections       */
+            --text-color:    #1A1A1A;   /* Near Black primary text             */
+            --text-muted:    #6B6560;   /* Warm Muted Gray secondary text      */
+            --accent-color:  #D0C8BE;   /* Soft Greige borders and accents     */
+            --button-bg:     #1A1A1A;   /* Dark button background              */
+            --button-text:   #FFFFFF;   /* White button text                   */
+            --button-hover:  #2C2825;   /* Deep Warm Brown-Black hover         */
+            --card-bg:       #FFFFFF;   /* Card backgrounds                    */
+            --border-color:  #E8E2DB;   /* Hairline border very light greige   */
+            --header-bg:     #FFFFFF;   /* Header background pure white        */
+            --header-text:   #1A1A1A;   /* Header text near black              */
+            --input-bg:      #FFFFFF;
+
+            /* Legacy aliases for backward compatibility */
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+
+            /* Typography */
+            --font-main:     'Josefin Sans', sans-serif;
+        }
+
+    .blog-section {
+        padding-bottom: 120px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 50px;
+    }
+
+    @media (max-width: 992px) {
+        .blog-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .blog-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Blog Card Design - Premium Style */
+    .blog-card {
+        background: var(--card-bg);
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+    }
+
+    .blog-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(74, 52, 38, 0.12);
+        border-color: #CBB279;
+    }
+
+    .blog-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 0;
+        aspect-ratio: 1/1;
+        border: none;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .blog-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .blog-card:hover .blog-image-wrapper img {
+        transform: scale(1.08);
+    }
+
+    .blog-date-badge {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        background: var(--button-bg);
+        color: var(--header-text);
+        padding: 10px 18px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        z-index: 2;
+        border-radius: 0 8px 0 0;
+    }
+
+    .blog-info {
+        padding: 25px 25px 30px;
+    }
+
+    .blog-meta {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--accent-color);
+        /* Muted Gold */
+        font-weight: 600;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .blog-title {
+        font-family:'Josefin Sans', sans-serif;
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.4;
+        margin-bottom: 15px;
+        color: var(--text-color);
+        /* Dark Brown */
+        transition: 0.4s;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+    }
+
+    .blog-title a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .blog-title:hover {
+        color: #CBB279;
+        /* Muted Gold */
+    }
+
+    .blog-excerpt {
+        color: var(--text-color);
+        /* Soft Taupe */
+        opacity: 0.8;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 22px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .read-more-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 700;
+        color: var(--button-bg);
+        text-decoration: none;
+        position: relative;
+        padding-bottom: 8px;
+        transition: 0.4s;
+    }
+
+    .read-more-btn::after {
+        content: '';
+        position: absolute;
+        width: 30px;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background: #CBB279;
+        transition: 0.4s;
+        border-radius: 2px;
+    }
+
+    .read-more-btn:hover {
+        color: #CBB279;
+    }
+
+    .read-more-btn:hover::after {
+        width: 100%;
+    }
+
+    /* Empty State */
+    .no-posts {
+        text-align: center;
+        padding: 150px 0;
+    }
+
+    .no-posts h3 {
+        font-size: 24px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        color: #4A3426;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+
+<div class="blog-section">
+    <div class="container">
+        {% if posts %}
+        <div class="blog-grid">
+            {% for post in posts %}
+            <article class="blog-card reveal">
+                <div class="blog-image-wrapper">
+                    {% if post.image %}
+                    <a href="{{ post.get_url }}">
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                    </a>
+                    {% else %}
+                    <a href="{{ post.get_url }}">
+                        <div
+                            style="width: 100%; height: 100%; background: #fdfaf7; display: flex; align-items: center; justify-content: center; color: #d4bda8;">
+                            <i class="fas fa-image" style="font-size: 50px;"></i>
+                        </div>
+                    </a>
+                    {% endif %}
+                    <div class="blog-date-badge">
+                        {{ post.created_at|date:"d M Y" }}
+                    </div>
+                </div>
+
+                <div class="blog-info">
+                    <span class="blog-meta">
+                        {% if post.author %}{{ post.author.get_full_name|upper|default:post.author.username|upper }}{% else %}JOURNAL{% endif %}
+                    </span>
+                    <h2 class="blog-title">
+                        <a href="{{ post.get_url }}">{{ post.title }}</a>
+                    </h2>
+                    <p class="blog-excerpt">
+                        {{ post.get_excerpt|default:post.content|truncatewords:20 }}
+                    </p>
+                    <a href="{{ post.get_url }}" class="read-more-btn">
+                        READ STORY
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-posts">
+            <h3 style="font-weight: 300; letter-spacing: 2px;">NO STORIES FOUND</h3>
+            <p style="color: #BFAE9F; margin-top: 10px;">Check back later for our latest news and style guides.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+{% endblock %}
+```

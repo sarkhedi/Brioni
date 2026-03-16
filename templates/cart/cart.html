@@ -1,0 +1,385 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Bag | Brioni</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;
+            --section-alt:   #F5F2EE;
+            --text-color:    #1A1A1A;
+            --text-muted:    #6B6560;
+            --accent-color:  #D0C8BE;
+            --button-bg:     #1A1A1A;
+            --button-text:   #FFFFFF;
+            --button-hover:  #2C2825;
+            --card-bg:       #FFFFFF;
+            --border-color:  #E8E2DB;
+            --header-bg:     #FFFFFF;
+            --header-text:   #1A1A1A;
+            --input-bg:      #FFFFFF;
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+            --font-main:     'Josefin Sans', sans-serif;
+            --transition:    0.3s ease;
+            --shadow-sm:     0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family:'Josefin Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cart-wrapper {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        h2 {
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 2px solid var(--button-bg);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            color: var(--button-bg);
+            font-weight: 700;
+        }
+
+        td {
+            padding: 20px 15px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        .cart-img {
+            width: 70px;
+            height: 90px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--text-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+
+        .product-name:hover {
+            color: var(--accent-color);
+        }
+
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .qty-btn {
+            padding: 8px 15px;
+            background: var(--section-alt);
+            border: none;
+            cursor: pointer;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+        }
+
+        .qty-btn:hover {
+            background: var(--button-bg);
+            color: var(--white);
+        }
+
+        .qty-value {
+            padding: 0 14px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .btn-remove {
+            color: #b85c5c;
+            font-size: 11px;
+            text-transform: uppercase;
+            text-decoration: none;
+            margin-left: 10px;
+            letter-spacing: 1px;
+            transition: 0.25s;
+        }
+
+        .btn-remove:hover {
+            color: #922;
+        }
+
+        .total-area {
+            text-align: right;
+            margin-top: 30px;
+        }
+
+        .total-price {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--text-color);
+        }
+
+        .btn-checkout {
+            background: var(--button-bg);
+            color: var(--white);
+            padding: 16px 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+            transition: var(--transition);
+            border-radius: 8px;
+        }
+
+        .btn-checkout:hover {
+            background: var(--button-hover);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .alert {
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+
+        .alert-success {
+            color: #4a7c59;
+            background: #edf7f0;
+            border: 1px solid #a8d5b5;
+        }
+
+        .alert-error {
+            color: #922b21;
+            background: #fdf3f2;
+            border: 1px solid #e5a6a0;
+        }
+
+        .coupon-input {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            width: 250px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            outline: none;
+            transition: 0.3s;
+            border-radius: 6px;
+            background: var(--section-alt);
+            color: var(--text-color);
+        }
+
+        .coupon-input:focus {
+            border-color: var(--button-bg);
+            background: var(--white);
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'includes/header.html' %}
+
+    <div class="cart-wrapper">
+        <h2>Your Shopping Bag</h2>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+
+        {% if not cart_items %}
+        <div style="text-align: center; padding: 50px;">
+            <p>Your bag is empty.</p>
+            <br>
+            <a href="{% url 'product_list' %}" class="btn-checkout">Start Shopping</a>
+        </div>
+        {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Color</th>
+                    <th>Size</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td style="display: flex; align-items: center;">
+                        {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" class="cart-img">
+                        {% endif %}
+                        <a href="{{ item.product.get_url }}" class="product-name">{{ item.product.name }}</a>
+                    </td>
+                    <td>₹{{ item.product.price }}</td>
+                    <td>{% if item.color %}{{ item.color.name }}{% else %}—{% endif %}</td>
+                    <td>{{ item.size|default:"—" }}</td>
+                    <td>
+                        <div class="qty-box">
+                            <a href="{% url 'remove_cart' item.product.id %}{% if item.size or item.color %}?{% endif %}{% if item.size %}size={{ item.size }}{% endif %}{% if item.size and item.color %}&{% endif %}{% if item.color %}color_id={{ item.color.id }}{% endif %}"
+                                class="qty-btn js-dec" data-product="{{ item.product.id }}"
+                                data-size="{{ item.size|default_if_none:'' }}"
+                                data-color="{{ item.color.id|default_if_none:'' }}">-</a>
+                            <span class="qty-value" data-row="qty">{{ item.quantity }}</span>
+                            <a href="{% url 'add_cart' item.product.id %}{% if item.size or item.color %}?{% endif %}{% if item.size %}size={{ item.size }}{% endif %}{% if item.size and item.color %}&{% endif %}{% if item.color %}color_id={{ item.color.id }}{% endif %}"
+                                class="qty-btn js-inc" data-product="{{ item.product.id }}"
+                                data-size="{{ item.size|default_if_none:'' }}"
+                                data-color="{{ item.color.id|default_if_none:'' }}">+</a>
+                        </div>
+                    </td>
+                    <td data-row="subtotal">₹{{ item.sub_total }}</td>
+                    <td>
+                        <a href="{% url 'remove_cart_item' item.product.id %}{% if item.size or item.color %}?{% endif %}{% if item.size %}size={{ item.size }}{% endif %}{% if item.size and item.color %}&{% endif %}{% if item.color %}color_id={{ item.color.id }}{% endif %}"
+                            class="btn-remove js-remove" data-product="{{ item.product.id }}"
+                            data-size="{{ item.size|default_if_none:'' }}"
+                            data-color="{{ item.color.id|default_if_none:'' }}">Remove</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+            <form action="{% url 'coupons:apply' %}" method="post" style="display: flex; gap: 10px;">
+                {% csrf_token %}
+                {{ coupon_apply_form.code }}
+                <input type="submit" value="Apply Coupon" class="btn-checkout" style="padding: 10px 20px;">
+            </form>
+        </div>
+
+        <div class="total-area">
+            <p>Subtotal: ₹{{ total }}</p>
+            {% if coupon %}
+            <p style="color: green;">Discount ({{ coupon.discount }}% off): -₹{{ discount }}</p>
+            {% endif %}
+            <span class="total-price">Total: ₹{{ grand_total }}</span>
+            <a href="{% url 'checkout' %}" class="btn-checkout">Proceed to Checkout</a>
+        </div>
+
+        {% endif %}
+    </div>
+
+    <script>
+        function money(n) {
+            return '₹' + (Math.round(n * 100) / 100).toLocaleString('en-IN', { minimumFractionDigits: 0 });
+        }
+        function buildQuery(size, color) {
+            const p = new URLSearchParams();
+            if (size) p.set('size', size);
+            if (color) p.set('color_id', color);
+            const s = p.toString();
+            return s ? '?' + s : '';
+        }
+        function updateTotals(grandTotal, total, discount) {
+            const subtotalEl = document.querySelector('.total-area p');
+            if (subtotalEl) subtotalEl.textContent = 'Subtotal: ' + money(total);
+            const grandEl = document.querySelector('.total-price');
+            if (grandEl) grandEl.textContent = 'Total: ' + money(grandTotal);
+        }
+        document.addEventListener('click', async function (e) {
+            const inc = e.target.closest('.js-inc');
+            const dec = e.target.closest('.js-dec');
+            const rem = e.target.closest('.js-remove');
+            if (!(inc || dec || rem)) return;
+            e.preventDefault();
+            const link = inc || dec || rem;
+            const tr = link.closest('tr');
+            const product = link.dataset.product;
+            const size = link.dataset.size || '';
+            const color = link.dataset.color || '';
+            let endpoint = '';
+            if (inc) endpoint = `{% url 'add_cart_api' 0 %}`.replace('/0/', `/${product}/`);
+            else if (dec) endpoint = `{% url 'remove_cart_api' 0 %}`.replace('/0/', `/${product}/`);
+            else endpoint = `{% url 'remove_cart_item_api' 0 %}`.replace('/0/', `/${product}/`);
+            const url = endpoint + buildQuery(size, color);
+            try {
+                const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                const data = await res.json();
+                if (!res.ok) {
+                    if (data && data.error === 'options_required') {
+                        window.location.href = tr.querySelector('.product-name').getAttribute('href');
+                    }
+                    return;
+                }
+                if (data.removed || data.quantity === 0) {
+                    window.location.reload();
+                } else {
+                    const qtyEl = tr.querySelector('[data-row="qty"]');
+                    const subEl = tr.querySelector('[data-row="subtotal"]');
+                    if (qtyEl) qtyEl.textContent = data.quantity;
+                    if (subEl) subEl.textContent = money(data.item_sub_total);
+                }
+                updateTotals(data.grand_total, data.total, data.discount);
+            } catch (err) {
+                console.error(err);
+            }
+        });
+    </script>
+
+    {% include 'includes/footer.html' %}
+
+</body>
+
+</html>

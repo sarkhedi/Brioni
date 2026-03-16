@@ -1,0 +1,377 @@
+{% extends 'accounts/account_base.html' %}
+{% load static %}
+
+{% block title %}Manage Users | Brioni{% endblock %}
+
+{% block account_css %}
+<style>
+    .manage-users-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .manage-users-header h2 {
+        font-size: 24px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--button-bg);
+        display: inline-block;
+        color: var(--text-color);
+        margin: 0;
+    }
+
+    .user-count-badge {
+        background: var(--button-bg);
+        color: var(--white);
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .users-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .users-table th {
+        text-align: left;
+        padding: 15px;
+        background: var(--section-alt);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-color);
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .users-table td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(191, 174, 159, 0.3);
+        font-size: 14px;
+        color: #2E2A26;
+        vertical-align: middle;
+    }
+
+    .users-table tbody tr {
+        transition: background-color 0.2s ease;
+    }
+
+    .users-table tbody tr:hover {
+        background-color: rgba(237, 230, 220, 0.4);
+    }
+
+    .user-info-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .user-table-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #EDE6DC;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        color: #6B4F3A;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 1px solid #BFAE9F;
+    }
+
+    .user-table-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .user-table-name {
+        font-weight: 600;
+        color: #4A3426;
+    }
+
+    .user-table-email {
+        font-size: 12px;
+        color: #BFAE9F;
+    }
+
+    .btn-delete {
+        background: transparent;
+        border: 1px solid #c0392b;
+        color: #c0392b;
+        padding: 6px 16px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-radius: 6px;
+        font-family:'Josefin Sans', sans-serif;
+    }
+
+    .btn-delete:hover {
+        background: #c0392b;
+        color: #fff;
+    }
+
+    .no-users-msg {
+        text-align: center;
+        padding: 50px;
+        border: 1px dashed #BFAE9F;
+        color: #BFAE9F;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    /* ── Confirmation Modal ── */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(46, 42, 38, 0.6);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.active {
+        display: flex;
+    }
+
+    .modal-box {
+        background: #F6F1E8;
+        border: 1px solid #BFAE9F;
+        border-radius: 16px;
+        padding: 40px;
+        max-width: 420px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(74, 52, 38, 0.2);
+        animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .modal-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #ffebee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 24px;
+        color: #c0392b;
+    }
+
+    .modal-box h3 {
+        font-size: 20px;
+        color: #4A3426;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .modal-box p {
+        font-size: 14px;
+        color: #6B4F3A;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .modal-box p strong {
+        color: #c0392b;
+    }
+
+    .modal-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .btn-modal-cancel {
+        padding: 10px 24px;
+        border: 1px solid #BFAE9F;
+        background: transparent;
+        color: #6B4F3A;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-family:'Josefin Sans', sans-serif;
+    }
+
+    .btn-modal-cancel:hover {
+        background: #EDE6DC;
+    }
+
+    .btn-modal-confirm {
+        padding: 10px 24px;
+        border: none;
+        background: #c0392b;
+        color: #fff;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-family:'Josefin Sans', sans-serif;
+    }
+
+    .btn-modal-confirm:hover {
+        background: #a93226;
+    }
+
+    @media (max-width: 768px) {
+
+        .users-table th:nth-child(3),
+        .users-table td:nth-child(3) {
+            display: none;
+        }
+
+        .manage-users-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block account_content %}
+<div class="manage-users-header">
+    <h2>Manage Users</h2>
+    <span class="user-count-badge">{{ users|length }} User{{ users|length|pluralize }}</span>
+</div>
+
+{% if users %}
+<div class="table-responsive">
+    <table class="users-table" id="users-table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Joined</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr id="user-row-{{ u.id }}">
+                <td>
+                    <div class="user-info-cell">
+                        <div class="user-table-avatar">
+                            {% if u.userprofile.profile_picture %}
+                            <img src="{{ u.userprofile.profile_picture.url }}" alt="{{ u.username }}">
+                            {% else %}
+                            <i class="far fa-user"></i>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <div class="user-table-name">{{ u.get_full_name|default:u.username }}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.date_joined|date:"M d, Y" }}</td>
+                <td>
+                    <button class="btn-delete confirm-delete-btn" data-user-id="{{ u.id }}"
+                        data-user-name="{{ u.get_full_name|default:u.username|escapejs }}">
+                        <i class="fas fa-trash-alt"></i> Delete
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="no-users-msg">
+    <i class="fas fa-users" style="font-size: 32px; display: block; margin-bottom: 15px;"></i>
+    No normal users found.
+</div>
+{% endif %}
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <div class="modal-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h3>Confirm Deletion</h3>
+        <p>Are you sure you want to delete <strong id="deleteUserName"></strong>? This action cannot be undone and all
+            their data will be permanently removed.</p>
+        <div class="modal-actions">
+            <button class="btn-modal-cancel" onclick="closeModal()">Cancel</button>
+            <form id="deleteForm" method="POST" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-modal-confirm">
+                    <i class="fas fa-trash-alt"></i> Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const deleteButtons = document.querySelectorAll('.confirm-delete-btn');
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const userId = this.getAttribute('data-user-id');
+                const userName = this.getAttribute('data-user-name');
+                confirmDelete(userId, userName);
+            });
+        });
+    });
+
+    function confirmDelete(userId, userName) {
+        document.getElementById('deleteUserName').textContent = userName;
+        document.getElementById('deleteForm').action = "{% url 'delete_user' 0 %}".replace('/0/', '/' + userId + '/');
+        document.getElementById('deleteModal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('deleteModal').classList.remove('active');
+    }
+
+    // Close modal on overlay click
+    document.getElementById('deleteModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+    });
+</script>
+{% endblock %}

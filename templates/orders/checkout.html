@@ -1,0 +1,353 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | Brioni</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Google Fonts: Josefin Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Checkout Styles */
+        :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;   /* Pure White primary background      */
+            --section-alt:   #F5F2EE;   /* Warm Cream alternate sections       */
+            --text-color:    #1A1A1A;   /* Near Black primary text             */
+            --text-muted:    #6B6560;   /* Warm Muted Gray secondary text      */
+            --accent-color:  #D0C8BE;   /* Soft Greige borders and accents     */
+            --button-bg:     #1A1A1A;   /* Dark button background              */
+            --button-text:   #FFFFFF;   /* White button text                   */
+            --button-hover:  #2C2825;   /* Deep Warm Brown-Black hover         */
+            --card-bg:       #FFFFFF;   /* Card backgrounds                    */
+            --border-color:  #E8E2DB;   /* Hairline border very light greige   */
+            --header-bg:     #FFFFFF;   /* Header background pure white        */
+            --header-text:   #1A1A1A;   /* Header text near black              */
+            --input-bg:      #FFFFFF;
+
+            /* Legacy aliases for backward compatibility */
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+
+            /* Typography */
+            --font-main:     'Josefin Sans', sans-serif;
+        }
+
+        body {
+            font-family:'Josefin Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--section-alt);
+            color: var(--text-color);
+        }
+
+        .checkout-wrapper {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .billing-form {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .order-summary {
+            flex: 1;
+            min-width: 300px;
+            background: var(--section-alt);
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            font-size: 1.4em;
+            border-bottom: 2px solid var(--button-bg);
+            padding-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            font-family:'Josefin Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+        }
+
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-weight: bold;
+            font-size: 18px;
+            color: #000;
+        }
+
+        .btn-place-order {
+            width: 100%;
+            background: var(--button-bg);
+            color: #fff;
+            padding: 15px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .btn-place-order:hover {
+            background: var(--button-hover);
+        }
+
+        .form-control:invalid {
+            border-color: #d9534f;
+        }
+
+        .form-control:valid {
+            border-color: #5cb85c;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'includes/header.html' %}
+
+    <div class="checkout-wrapper">
+
+        <div class="billing-form">
+            <h3>Billing Details</h3>
+            <form action="{% url 'place_order' %}" method="POST">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" class="form-control" required>
+                    </div>
+                    <div class="form-col">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Email Address</label>
+                        <input type="email" name="email" id="email" class="form-control" required
+                            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                            title="Please enter a valid email address">
+                        <small id="email-error"
+                            style="color: #d9534f; display: none; font-size: 11px; margin-top: 5px;">Please enter a
+                            valid email address</small>
+                    </div>
+                    <div class="form-col">
+                        <label>Phone Number <span style="color: #d9534f;">*</span></label>
+                        <input type="tel" name="phone" id="phone" class="form-control" required maxlength="10"
+                            pattern="[0-9]{10}" title="Phone number must be exactly 10 digits">
+                        <small id="phone-error"
+                            style="color: #d9534f; display: none; font-size: 11px; margin-top: 5px;">Phone number must
+                            be exactly 10 digits</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Address Line 1</label>
+                        <input type="text" name="address_line_1" class="form-control" required>
+                    </div>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>City</label>
+                        <input type="text" name="city" class="form-control" required>
+                    </div>
+                    <div class="form-col">
+                        <label>State</label>
+                        <input type="text" name="state" class="form-control" required>
+                    </div>
+                    <div class="form-col">
+                        <label>Country</label>
+                        <input type="text" name="country" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Order Note (Optional)</label>
+                        <textarea name="order_note" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-place-order">Place Order</button>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h3>Your Order</h3>
+
+            {% for item in cart_items %}
+            <div class="summary-row">
+                <span>{{ item.product.name }}{% if item.size %} — Size {{ item.size }}{% endif %} (x{{ item.quantity
+                    }})</span>
+                <span>₹{{ item.sub_total }}</span>
+            </div>
+            {% endfor %}
+
+            <div class="summary-row" style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 10px;">
+                <span>Tax</span>
+                <span>₹{{ tax }}</span>
+            </div>
+
+            <div class="total-row">
+                <span>Total</span>
+                <span>₹{{ grand_total }}</span>
+            </div>
+        </div>
+
+    </div>
+
+    {% include 'includes/footer.html' %}
+
+    <script>
+
+        document.getElementById('phone').addEventListener('input', function (e) {
+
+            this.value = this.value.replace(/[^0-9]/g, '');
+
+
+            if (this.value.length > 10) {
+                this.value = this.value.slice(0, 10);
+            }
+
+
+            var errorMsg = document.getElementById('phone-error');
+            if (this.value.length !== 10 && this.value.length > 0) {
+                errorMsg.style.display = 'block';
+                this.setCustomValidity('Phone number must be exactly 10 digits');
+            } else {
+                errorMsg.style.display = 'none';
+                this.setCustomValidity('');
+            }
+        });
+
+
+        document.getElementById('email').addEventListener('blur', function (e) {
+            var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            var errorMsg = document.getElementById('email-error');
+
+            if (!emailPattern.test(this.value)) {
+                errorMsg.style.display = 'block';
+                this.setCustomValidity('Please enter a valid email address');
+            } else {
+                errorMsg.style.display = 'none';
+                this.setCustomValidity('');
+            }
+        });
+
+
+        document.querySelector('form').addEventListener('submit', function (e) {
+            var phone = document.getElementById('phone');
+            var email = document.getElementById('email');
+            var isValid = true;
+
+
+            var phoneDigits = phone.value.replace(/\D/g, '');
+            if (phoneDigits.length !== 10) {
+                e.preventDefault();
+                document.getElementById('phone-error').style.display = 'block';
+                phone.style.borderColor = '#d9534f';
+                phone.focus();
+                isValid = false;
+                alert('Phone number must be exactly 10 digits!');
+                return false;
+            } else {
+
+                phone.value = phoneDigits;
+                document.getElementById('phone-error').style.display = 'none';
+                phone.style.borderColor = '#5cb85c';
+            }
+
+
+            var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!emailPattern.test(email.value)) {
+                e.preventDefault();
+                document.getElementById('email-error').style.display = 'block';
+                email.style.borderColor = '#d9534f';
+                email.focus();
+                isValid = false;
+                alert('Please enter a valid email address!');
+                return false;
+            } else {
+                document.getElementById('email-error').style.display = 'none';
+                email.style.borderColor = '#5cb85c';
+            }
+
+            return isValid;
+        });
+    </script>
+
+</body>
+
+</html>

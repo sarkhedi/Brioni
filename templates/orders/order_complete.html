@@ -1,0 +1,383 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice #{{ order.order_number }} | Brioni</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;   /* Pure White primary background      */
+            --section-alt:   #F5F2EE;   /* Warm Cream alternate sections       */
+            --text-color:    #1A1A1A;   /* Near Black primary text             */
+            --text-muted:    #6B6560;   /* Warm Muted Gray secondary text      */
+            --accent-color:  #D0C8BE;   /* Soft Greige borders and accents     */
+            --button-bg:     #1A1A1A;   /* Dark button background              */
+            --button-text:   #FFFFFF;   /* White button text                   */
+            --button-hover:  #2C2825;   /* Deep Warm Brown-Black hover         */
+            --card-bg:       #FFFFFF;   /* Card backgrounds                    */
+            --border-color:  #E8E2DB;   /* Hairline border very light greige   */
+            --header-bg:     #FFFFFF;   /* Header background pure white        */
+            --header-text:   #1A1A1A;   /* Header text near black              */
+            --input-bg:      #FFFFFF;
+
+            /* Legacy aliases for backward compatibility */
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+
+            /* Typography */
+            --font-main:     'Josefin Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family:'Josefin Sans', sans-serif;
+            color: var(--text-primary);
+            margin: 0;
+            padding: 40px 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .invoice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 60px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative top bar */
+        .invoice-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--accent-color);
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            letter-spacing: 8px;
+            margin: 0;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .invoice-details {
+            text-align: right;
+        }
+
+        .invoice-details h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-secondary);
+            margin: 0 0 5px 0;
+            font-weight: 400;
+        }
+
+        .invoice-details p {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .info-group h3 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .info-group p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #e6f4ea;
+            color: #1e8e3e;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            margin-top: 5px;
+        }
+
+        .cod-status {
+            background: #fff8e1;
+            color: #fbc02d;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+
+        .invoice-table th {
+            text-align: left;
+            padding: 15px 0;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        .invoice-table td {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        .invoice-table td.price {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .invoice-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 40px;
+        }
+
+        .notes {
+            flex: 1;
+            font-size: 12px;
+            color: var(--text-secondary);
+            max-width: 50%;
+            line-height: 1.6;
+        }
+
+        .totals {
+            width: 300px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .grand-total {
+            border-top: 2px solid var(--accent-color);
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .action-container {
+            text-align: center;
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            border: 1px solid var(--accent-color);
+        }
+
+        .btn-dark {
+            background: var(--accent-color);
+            color: #fff;
+        }
+
+        .btn-dark:hover {
+            background: var(--gold);
+            border-color: #333;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: #fff;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+
+            .invoice-container {
+                box-shadow: none;
+                padding: 40px;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .action-container,
+            header {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'includes/header.html' %}
+
+    <div class="invoice-container">
+        <header class="invoice-header">
+            <div class="logo">
+                <h1>BRIONI</h1>
+            </div>
+            <div class="invoice-details">
+                <h2>Invoice No.</h2>
+                <p>#{{ order.order_number }}</p>
+                <div style="font-size: 12px; color: #888; margin-top: 5px;">{{ order.created_at|date:"F d, Y" }}</div>
+            </div>
+        </header>
+
+        <div class="info-grid">
+            <div class="info-group">
+                <h3>Billed To</h3>
+                <p>
+                    <strong>{{ order.first_name }} {{ order.last_name }}</strong><br>
+                    {{ order.email }}<br>
+                    {{ order.phone }}
+                </p>
+            </div>
+            <div class="info-group">
+                <h3>Shipped To</h3>
+                <p>
+                    {{ order.address_line_1 }}<br>
+                    {% if order.address_line_2 %}{{ order.address_line_2 }}<br>{% endif %}
+                    {{ order.city }}, {{ order.zip_code }}<br>
+                    {{ order.state }}, {{ order.country }}
+                </p>
+                <div class="info-group">
+                    <h3>Payment Info</h3>
+                    <p>
+                        Method: {{ order.payment.payment_method|default:"Online" }}<br>
+                        Transaction ID: <strong>{{ order.payment.payment_id|truncatechars:12 }}</strong>
+                    </p>
+                    {% if order.payment.payment_method == 'COD' %}
+                    <span class="status-badge cod-status">Pending Payment</span>
+                    {% else %}
+                    <span class="status-badge">Paid Successfully</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50%;">Description</th>
+                        <th style="width: 15%;">Size</th>
+                        <th style="width: 10%;">Qty</th>
+                        <th style="text-align: right;">Unit Price</th>
+                        <th style="text-align: right;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in ordered_products %}
+                    <tr>
+                        <td>
+                            <div style="font-weight: 600;">{{ item.product.name }}</div>
+                            <div style="font-size: 11px; color: #888; margin-top: 4px;">
+                                SKU: {{ item.product.id }}
+                                {% if item.product_color %} | Color: {{ item.product_color.name }}{% endif %}
+                                {% if item.size %} | Size: {{ item.size }}{% endif %}
+                            </div>
+                        </td>
+                        <td>{{ item.size|default:"-" }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td style="text-align: right;">₹{{ item.product_price }}</td>
+                        <td class="price">₹{{ item.sub_total }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="invoice-footer">
+                <div class="notes">
+                    <strong>Terms & Conditions:</strong><br>
+                    Thank you for your business. Returns are accepted within 7 days of delivery in original condition.
+                    This is a computer generated invoice and does not require a signature.
+                </div>
+
+                <div class="totals">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span>₹{{ order.order_total|add:"-order.tax" }}</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax (GST)</span>
+                        <span>₹{{ order.tax }}</span>
+                    </div>
+                    <!-- Discount row could be added here if available -->
+                    <div class="total-row grand-total">
+                        <span>Grand Total</span>
+                        <span>₹{{ order.order_total }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-container">
+                <a href="{% url 'product_list' %}" class="btn btn-outline">
+                    Continue Shopping
+                </a>
+                <button onclick="window.print()" class="btn btn-dark">
+                    <i class="fas fa-print"></i> Print Invoice
+                </button>
+            </div>
+        </div>
+
+</body>
+
+</html>

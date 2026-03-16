@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* About Page Styles */
+        :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;   /* Pure White primary background      */
+            --section-alt:   #F5F2EE;   /* Warm Cream alternate sections       */
+            --text-color:    #1A1A1A;   /* Near Black primary text             */
+            --text-muted:    #6B6560;   /* Warm Muted Gray secondary text      */
+            --accent-color:  #D0C8BE;   /* Soft Greige borders and accents     */
+            --button-bg:     #1A1A1A;   /* Dark button background              */
+            --button-text:   #FFFFFF;   /* White button text                   */
+            --button-hover:  #2C2825;   /* Deep Warm Brown-Black hover         */
+            --card-bg:       #FFFFFF;   /* Card backgrounds                    */
+            --border-color:  #E8E2DB;   /* Hairline border very light greige   */
+            --header-bg:     #FFFFFF;   /* Header background pure white        */
+            --header-text:   #1A1A1A;   /* Header text near black              */
+            --input-bg:      #FFFFFF;
+
+            /* Legacy aliases for backward compatibility */
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+
+            /* Typography */
+            --font-main:     'Josefin Sans', sans-serif;
+        }
+
+
+    /* Section 1: Our Story Journey (50/50 Layout) */
+    .story-section {
+        display: flex;
+        width: 100%;
+        background-color: var(--light-bg);
+        overflow: hidden;
+    }
+
+    .story-image {
+        flex: 1;
+        min-height: 500px;
+        position: relative;
+    }
+
+    .story-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .story-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 80px;
+    }
+
+    .story-icon {
+        margin-bottom: 25px;
+        color: var(--primary);
+        font-size: 40px;
+    }
+
+    .story-heading {
+        font-family:'Josefin Sans', sans-serif;
+        font-size: 42px;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 30px;
+        letter-spacing: -0.5px;
+    }
+
+    .story-text {
+        font-family:'Josefin Sans', sans-serif;
+        color: #555;
+        line-height: 1.9;
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    /* Section 2: Why You Choose Us */
+    .why-section {
+        padding: 100px 20px;
+        background-color: #fff;
+        text-align: center;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .why-header {
+        margin-bottom: 70px;
+    }
+
+    .why-icon-top {
+        font-size: 40px;
+        color: var(--primary);
+        margin-bottom: 20px;
+        display: inline-block;
+    }
+
+    .why-heading {
+        font-family:'Josefin Sans', sans-serif;
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 15px;
+    }
+
+    .why-subtext {
+        font-family:'Josefin Sans', sans-serif;
+        color: #666;
+        font-size: 15px;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    /* Features Grid */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 30px;
+        position: relative;
+    }
+
+    .feature-item {
+        text-align: left;
+        padding: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .feature-item:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Vertical Divider Lines between items (except last) */
+    .feature-item:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: -15px;
+        top: 10%;
+        height: 80%;
+        width: 1px;
+        background: #e5e5e5;
+        /* Or dashed border per design preference */
+        border-right: 1px dashed #ccc;
+        background: none;
+    }
+
+    .feature-icon {
+        font-size: 32px;
+        color: var(--primary);
+        margin-bottom: 20px;
+        display: inline-block;
+        transition: 0.3s;
+    }
+
+    .feature-item:hover .feature-icon {
+        transform: scale(1.1);
+    }
+
+    .feature-title {
+        font-family:'Josefin Sans', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .feature-desc {
+        font-family:'Josefin Sans', sans-serif;
+        font-size: 13px;
+        color: #777;
+        line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .story-section {
+            flex-direction: column;
+        }
+
+        .story-image {
+            min-height: 400px;
+        }
+
+        .story-content {
+            padding: 50px 30px;
+        }
+
+        .features-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+        }
+
+        .feature-item:not(:last-child)::after {
+            display: none;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .story-heading {
+            font-size: 32px;
+        }
+    }
+</style>
+
+{% include 'includes/page_header.html' with title="About Us" bg_image="/static/images/about.jpg" %}
+
+<!-- Section 1: Our Story Journey -->
+<section class="story-section">
+    <!-- Left: Image -->
+    <div class="story-image">
+        <img src="{% static 'images/about.jpg' %}" alt="Living Room Interior"
+            onerror="this.src='https://placehold.co/800x800/e0e0e0/999999?text=Modern+Interior'">
+    </div>
+
+    <!-- Right: Content -->
+    <div class="story-content">
+        <div class="story-icon">
+            <i class="fas fa-couch"></i> <!-- Furniture/Living Room Icon -->
+        </div>
+        <h2 class="story-heading">Our Story Journey</h2>
+        <p class="story-text">
+            At Brioni, our story is one of passion, craftsmanship, and a relentless pursuit of excellence. It began with
+            a vision to redefine the way people experience luxury – not just as functional pieces, but as expressions of
+            personal style and comfort. Driven by a love for design and a commitment to quality, we embarked on a
+            journey to create furniture that transcends trends and stands the test of time.
+        </p>
+        <p class="story-text">
+            Each piece in our collection represents the culmination of years of expertise, from the selection of premium
+            materials to the precision of craftsmanship. Over the years, our dedication to innovation and customer
+            satisfaction has fueled our growth and earned us a reputation for excellence.
+        </p>
+    </div>
+</section>
+
+<!-- Section 2: Why You Choose Us -->
+<section class="why-section">
+    <div class="why-header">
+        <div class="why-icon-top">
+            <i class="far fa-thumbs-up"></i>
+        </div>
+        <h2 class="why-heading">Why You Choose Us</h2>
+        <p class="why-subtext">
+            Choose us for exceptional quality. We prioritize your satisfaction by offering premium products and a
+            seamless shopping experience.
+        </p>
+    </div>
+
+    <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-truck"></i></div>
+            <span class="feature-title">Free Shipping</span>
+            <p class="feature-desc">Enjoy free shipping on all orders, making your shopping experience even more
+                convenient.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-undo"></i></div>
+            <span class="feature-title">Easy to Return</span>
+            <p class="feature-desc">Experience hassle-free returns with our easy-to-use return policy. Simple and quick.
+            </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <span class="feature-title">Secure Payment</span>
+            <p class="feature-desc">Shop with confidence using our secure payment options. Your safety is our priority.
+            </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-headset"></i></div>
+            <span class="feature-title">Customer Support</span>
+            <p class="feature-desc">Our dedicated team is here to assist you every step of the way. Reach out anytime.
+            </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+            <span class="feature-title">Product QC Team</span>
+            <p class="feature-desc">Our meticulous product QC team ensures every item meets our highest premium
+                standards.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

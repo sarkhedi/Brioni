@@ -1,0 +1,181 @@
+{% extends 'accounts/account_base.html' %}
+{% load static %}
+
+{% block title %}My Wishlist | BRIONI{% endblock %}
+
+{% block account_css %}
+<style>
+    .wishlist-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 30px;
+    }
+
+    .wishlist-item {
+        position: relative;
+        background: #fff;
+        transition: 0.3s;
+        border: 1px solid #f5f5f5;
+    }
+
+    .wishlist-item:hover {
+        border-color: var(--button-bg);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .wishlist-img-wrap {
+        position: relative;
+        width: 100%;
+        padding-top: 125%;
+        overflow: hidden;
+        background-color: #f9f9f9;
+    }
+
+    .wishlist-img-wrap img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+    }
+
+    .wishlist-item:hover .wishlist-img-wrap img {
+        transform: scale(1.05);
+    }
+
+    .wishlist-remove-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+        background: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        color: #111;
+        font-size: 12px;
+        z-index: 10;
+        transition: 0.3s;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .wishlist-remove-btn:hover {
+        background: #d9534f;
+        color: #fff;
+    }
+
+    .wishlist-info {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .wishlist-info .category {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #999;
+        margin-bottom: 5px;
+    }
+
+    .wishlist-info .title {
+        display: block;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--text-color);
+        margin-bottom: 10px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .wishlist-info .price {
+        font-size: 16px;
+        color: #111;
+        margin-bottom: 15px;
+        display: block;
+        font-weight: 300;
+    }
+
+    .btn-add-to-cart {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        background: var(--button-bg);
+        color: #fff;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transition: 0.3s;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-add-to-cart:hover {
+        background: var(--button-hover);
+    }
+
+    .empty-wishlist {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-wishlist i {
+        font-size: 50px;
+        color: #eee;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block account_content %}
+<h2 class="account-page-title">My Wishlist</h2>
+
+{% if not wishlist_items %}
+<div class="empty-wishlist">
+    <i class="far fa-heart"></i>
+    <h3>Your wishlist is empty</h3>
+    <p style="color: #888; margin-bottom: 30px;">Save your favorite items here to keep an eye on them.</p>
+    <a href="{% url 'product_list' %}" class="btn-add-to-cart"
+        style="display:inline-block; width:auto; padding: 12px 40px;">Explore Store</a>
+</div>
+{% else %}
+<div class="wishlist-grid">
+    {% for item in wishlist_items %}
+    <div class="wishlist-item">
+        <a href="{% url 'remove_from_wishlist' item.product.id %}" class="wishlist-remove-btn" title="Remove">
+            <i class="fas fa-times"></i>
+        </a>
+
+        <a href="{{ item.product.get_url }}">
+            <div class="wishlist-img-wrap">
+                {% with first_image=item.product.images.first %}
+                {% if first_image %}
+                <img src="{{ first_image.image.url }}" alt="{{ first_image.alt_text|default:item.product.name }}">
+                {% elif item.product.image %}
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/400x500" alt="{{ item.product.name }}">
+                {% endif %}
+                {% endwith %}
+            </div>
+        </a>
+
+        <div class="wishlist-info">
+            <span class="category">{{ item.product.category.category_name }}</span>
+            <a href="{{ item.product.get_url }}" class="title" title="{{ item.product.name }}">
+                {{ item.product.name }}
+            </a>
+            <span class="price">₹{{ item.product.price }}</span>
+            <a href="{% url 'add_cart' item.product.id %}" class="btn-add-to-cart">Add to Bag</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

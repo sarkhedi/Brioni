@@ -1,0 +1,471 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FAQ | Brioni - Frequently Asked Questions{% endblock %}
+
+{% block css %}
+<style>
+        :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;
+            --section-alt:   #F5F2EE;
+            --text-color:    #1A1A1A;
+            --text-muted:    #6B6560;
+            --accent-color:  #D0C8BE;
+            --button-bg:     #1A1A1A;
+            --button-text:   #FFFFFF;
+            --button-hover:  #2C2825;
+            --card-bg:       #FFFFFF;
+            --border-color:  #E8E2DB;
+            --header-bg:     #FFFFFF;
+            --header-text:   #1A1A1A;
+            --input-bg:      #FFFFFF;
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+            --font-main:     'Josefin Sans', sans-serif;
+            /* Aliases for FAQ */
+            --dark-text:     #1A1A1A;
+            --light-text:    #6B6560;
+            --primary-gold:  #D0C8BE;
+            --bg-soft:       #F5F2EE;
+        }
+
+    .faq-container {
+        max-width: 900px;
+        margin: 0 auto 100px;
+        padding: 0 20px;
+    }
+
+    .faq-header {
+        text-align: center;
+        margin-bottom: 60px;
+        padding-top: 60px;
+    }
+
+    .faq-header h2 {
+        font-size: 28px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        color: var(--dark-text);
+        margin-bottom: 20px;
+    }
+
+    .faq-header p {
+        color: var(--light-text);
+        font-size: 15px;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    /* Accordion Style */
+    .accordion-item {
+        margin-bottom: 20px;
+        border: 1px solid var(--border-color);
+        background: #fff;
+        transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .accordion-item:hover {
+        border-color: var(--primary-gold);
+    }
+
+    .accordion-header {
+        padding: 25px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        transition: 0.3s;
+    }
+
+    .accordion-header h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0;
+        color: var(--dark-text);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        transition: 0.3s;
+        flex: 1;
+    }
+
+    .accordion-item.is-open {
+        border-color: var(--primary-gold);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .accordion-item.is-open .accordion-header h3 {
+        color: var(--primary-gold);
+    }
+
+    .icon-box {
+        position: relative;
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        cursor: pointer;
+        padding: 10px;
+        margin-right: -10px;
+        /* Adjust for right side */
+        box-sizing: content-box;
+    }
+
+    .icon-box:hover::before,
+    .icon-box:hover::after {
+        background: var(--primary-gold);
+    }
+
+    .icon-box::before,
+    .icon-box::after {
+        content: '';
+        position: absolute;
+        background: var(--dark-text);
+        transition: 0.4s;
+    }
+
+    .icon-box::before {
+        width: 100%;
+        height: 1.5px;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+    }
+
+    .icon-box::after {
+        width: 1.5px;
+        height: 100%;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+    }
+
+    .accordion-item.is-open .icon-box::after {
+        transform: translateX(-50%) rotate(90deg);
+        opacity: 0;
+    }
+
+    .accordion-item.is-open .icon-box::before {
+        background: var(--primary-gold);
+    }
+
+    /* Content Area */
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.6s cubic-bezier(1, 0, 1, 0);
+        background: #fff;
+    }
+
+    .accordion-item.is-open .accordion-content {
+        max-height: 500px;
+        transition: max-height 0.8s cubic-bezier(0, 1, 0, 1);
+    }
+
+    .content-inner {
+        padding: 0 30px 30px;
+        color: var(--light-text);
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    /* Support Card */
+    .support-banner {
+        background: var(--bg-soft);
+        padding: 80px 40px;
+        text-align: center;
+        border-top: 1px solid var(--border-color);
+        margin-top: 50px;
+    }
+
+    .support-banner h4 {
+        font-size: 22px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+    }
+
+    .support-grid {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+    }
+
+    .support-item {
+        flex: 1;
+        max-width: 300px;
+        padding: 30px;
+        background: #fff;
+        border: 1px solid var(--border-color);
+        transition: 0.4s;
+    }
+
+    .support-item:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-gold);
+    }
+
+    .support-item i {
+        font-size: 24px;
+        color: var(--primary-gold);
+        margin-bottom: 20px;
+    }
+
+    .support-item h5 {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+
+    .support-item p {
+        font-size: 13px;
+        color: var(--light-text);
+    }
+
+    /* Reveal */
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+        .accordion-header {
+            padding: 20px;
+        }
+
+        .accordion-header h3 {
+            font-size: 13px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+{% include 'includes/page_header.html' with title="Help Center" subtitle="FAQ" %}
+
+<div class="faq-container">
+
+    <div class="faq-header reveal">
+        <h2>General Questions</h2>
+        <p>Everything you need to know about the product and billing. Can't find the answer you're looking for? Please
+            chat to our friendly team.</p>
+    </div>
+
+    <div class="accordion-wrapper">
+        <!-- 1 -->
+        <div class="accordion-item reveal">
+            <div class="accordion-header">
+                <h3>1. How do I place an order?</h3>
+                <div class="icon-box"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    Select your preferred piece, choose the correct size, and add it to your cart. Proceed to checkout
+                    and complete the secure payment process.
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="accordion-item reveal">
+            <div class="accordion-header">
+                <h3>2. Is an account required to purchase?</h3>
+                <div class="icon-box"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    An account is not mandatory. However, creating one allows you to track orders, manage returns, and
+                    enjoy a seamless experience.
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="accordion-item reveal">
+            <div class="accordion-header">
+                <h3>3. What payment methods are accepted?</h3>
+                <div class="icon-box"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    We accept major Credit/Debit Cards, UPI, Net Banking, and trusted digital wallets. Every transaction
+                    is protected with secure encryption.
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="accordion-item reveal">
+            <div class="accordion-header">
+                <h3>4. How can I track my order?</h3>
+                <div class="icon-box"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    Once your order is dispatched, a tracking link will be shared via email. You may also monitor its
+                    status from your account dashboard.
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="accordion-item reveal">
+            <div class="accordion-header">
+                <h3>5. What is the estimated delivery time?</h3>
+                <div class="icon-box"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    Orders are delivered within 3–7 business days, depending on location. We ensure timely and careful
+                    handling of every shipment.
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="accordion-item reveal">
+            <div class="accordion-header">
+                <h3>6. What is your return policy?</h3>
+                <div class="icon-box"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    We offer a 7-day return window from the date of delivery. Items must remain unused and in original
+                    condition.
+                </div>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="accordion-item reveal">
+            <div class="accordion-header">
+                <h3>7. How do I request a return or exchange?</h3>
+                <div class="icon-box"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    Visit “My Orders,” select the product, and submit a return or exchange request. Our team will guide
+                    you through the next steps.
+                </div>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="accordion-item reveal">
+            <div class="accordion-header">
+                <h3>8. Are the products authentic?</h3>
+                <div class="icon-box"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    Every piece reflects our commitment to premium craftsmanship, quality materials, and attention to
+                    detail.
+                </div>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="accordion-item reveal">
+            <div class="accordion-header">
+                <h3>9. What if I receive a damaged item?</h3>
+                <div class="icon-box"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    In the rare event of receiving a damaged or incorrect product, please contact us within 48 hours. We
+                    will resolve the matter promptly.
+                </div>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="accordion-item reveal">
+            <div class="accordion-header">
+                <h3>10. How can I contact support?</h3>
+                <div class="icon-box"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    Our customer care team is available via email or contact form. We respond within 24 hours.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="support-banner">
+    <div class="container">
+        <h4 class="reveal">Still have questions?</h4>
+        <div class="support-grid">
+            <div class="support-item reveal">
+                <i class="fas fa-phone-alt"></i>
+                <h5>Phone Support</h5>
+                <p>+1 (123) 456-7890<br>Available 9AM - 6PM</p>
+            </div>
+            <div class="support-item reveal">
+                <i class="fas fa-envelope"></i>
+                <h5>Email Support</h5>
+                <p>support@brioni.com<br>Response within 24h</p>
+            </div>
+            <div class="support-item reveal">
+                <i class="fas fa-comments"></i>
+                <h5>Live Assistance</h5>
+                <p>Speak with our fashion experts directly.</p>
+            </div>
+        </div>
+        <div style="margin-top: 50px;" class="reveal">
+            <a href="{% url 'contact' %}" class="btn-submit"
+                style="padding: 15px 40px; background: var(--dark-text); color: #fff; text-transform: uppercase; font-size: 13px; letter-spacing: 2px;">Contact
+                Us Now</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const accordionItems = document.querySelectorAll('.accordion-item');
+
+        accordionItems.forEach(item => {
+            const toggleIcon = item.querySelector('.icon-box');
+
+            toggleIcon.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevents any header clicks
+                const isOpen = item.classList.contains('is-open');
+
+                // Close others
+                accordionItems.forEach(i => i.classList.remove('is-open'));
+
+                // Open current if it wasn't open
+                if (!isOpen) {
+                    item.classList.add('is-open');
+                }
+            });
+        });
+
+        // Intersection Observer for Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,665 @@
+{% load static %}
+<style>
+   /* Header Styles — Brioni Italian Luxury */
+   .header-main {
+      height: 80px;
+      padding: 0 60px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 2000;
+      transition: transform 0.3s ease;
+      /* flat — no shadow, no blur in the luxury look */
+   }
+
+   .header-main.hide {
+      transform: translateY(-100%);
+   }
+
+   /* Body base — Josefin Sans, luxury white */
+   body {
+      padding-top: 80px !important;
+      background-color: var(--bg-color) !important;
+      color: var(--text-color) !important;
+      font-family:'Josefin Sans', sans-serif;
+   }
+
+   .logo {
+      flex: 0 0 auto;
+   }
+
+   .logo h1 {
+      font-size: 32px;
+      font-weight: 300;
+      margin: 0;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: var(--header-text);
+   }
+
+   .logo a {
+      text-decoration: none;
+      color: inherit;
+   }
+
+   .nav-links {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      height: 100%;
+   }
+
+   .nav-item {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+   }
+
+   .nav-link {
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--header-text);
+      padding: 5px 0;
+      font-weight: 400;
+      text-decoration: none;
+      transition: 0.3s;
+      position: relative;
+   }
+
+   .nav-link::before {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 1px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--accent-color);
+      transition: 0.4s;
+   }
+
+   .nav-item:hover .nav-link::before {
+      width: 100%;
+   }
+
+   .nav-item:hover .nav-link {
+      color: var(--accent-color);
+      border-bottom: none;
+   }
+
+   .header-icons {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      font-size: 18px;
+      color: var(--header-text);
+      flex-shrink: 0;
+      margin-left: auto;
+      padding-right: 10px;
+      box-sizing: border-box;
+   }
+
+   .icon-wrap,
+   .icon-btn {
+      position: relative;
+      cursor: pointer;
+      transition: 0.3s;
+      color: var(--header-text);
+      text-decoration: none;
+   }
+
+   .icon-wrap:hover,
+   .icon-btn:hover {
+      transform: translateY(-3px);
+      opacity: 0.85;
+      color: var(--accent-color);
+   }
+
+   .header-icons .icon-wrap svg {
+      width: 24px;
+      height: 24px;
+      transition: transform 0.2s ease, color 0.2s ease, fill 0.2s ease;
+      display: inline-block;
+   }
+
+   .header-icons .icon-wrap:hover svg {
+      transform: scale(1.08);
+   }
+
+   .header-icons .fa-shopping-bag {
+      position: relative;
+      top: -3px;
+   }
+
+   .badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #c0392b;
+      color: #fff;
+      font-size: 10px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+   }
+
+    .cart-count-label {
+       font-size: 11px;
+       color: #F6F1E8;
+       opacity: 0.8;
+    }
+
+
+
+    /* Mega Menu */
+    .mega-menu {
+       position: absolute;
+       top: 100%;
+       left: 50%;
+       width: 95vw;
+       max-width: 1200px;
+       background: var(--card-bg);
+       border-top: 2px solid var(--accent-color);
+       padding: 50px 80px;
+       display: flex;
+       justify-content: center;
+       gap: 60px;
+       opacity: 0;
+       visibility: hidden;
+       transform: translateX(-50%) translateY(30px) scale(0.98);
+       transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+       z-index: 1500;
+       box-shadow: 0 40px 100px rgba(0, 0, 0, 0.08);
+       pointer-events: none;
+    }
+
+    .men-menu:hover .mega-menu {
+       opacity: 1;
+       visibility: visible;
+       transform: translateX(-50%) translateY(0) scale(1);
+       pointer-events: all;
+    }
+
+    .mega-column {
+       flex: 1;
+       max-width: 250px;
+    }
+
+    .mega-column h3 {
+       font-size: 11px;
+       letter-spacing: 3px;
+       text-transform: uppercase;
+       margin-bottom: 25px;
+       color: var(--text-color);
+       font-weight: 700;
+       position: relative;
+       padding-bottom: 12px;
+       border-bottom: 1px solid var(--border-color);
+    }
+
+    .mega-column a {
+       display: block;
+       font-size: 14px;
+       color: var(--text-color);
+       opacity: 0.7;
+       padding: 8px 0;
+       letter-spacing: 0.5px;
+       transition: 0.4s;
+       text-decoration: none;
+    }
+
+    .mega-column a:hover {
+       color: var(--accent-color);
+       opacity: 1;
+       transform: translateX(8px);
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: absolute;
+      top: 100px;
+      left: 0;
+      width: 200px;
+      background: var(--card-bg);
+      box-shadow: 0 10px 30px rgba(74, 52, 38, 0.12);
+      border-top: 2px solid var(--accent-color);
+      opacity: 0;
+      visibility: hidden;
+      margin-top: 10px;
+      transition: 0.3s;
+      z-index: 999;
+      border-radius: 0 0 8px 8px;
+   }
+
+   .pages-menu:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      margin-top: 0;
+   }
+
+   .dropdown a {
+      display: block;
+      padding: 12px 20px;
+      font-size: 14px;
+      color: var(--text-color);
+      border-bottom: 1px solid var(--border-color);
+      text-decoration: none;
+      transition: 0.25s;
+   }
+
+   .dropdown a:hover {
+      background: var(--section-alt);
+      color: var(--accent-color);
+      padding-left: 26px;
+   }
+
+   /* Search Dropdown */
+   .search-dropdown {
+      position: absolute;
+      top: 100px;
+      right: 60px;
+      width: 320px;
+      background: var(--card-bg);
+      box-shadow: 0 8px 25px rgba(74, 52, 38, 0.12);
+      padding: 18px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 1100;
+   }
+
+   .search-dropdown.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0px);
+   }
+
+   .search-dropdown form {
+      display: flex;
+      border: 1px solid var(--border-color);
+      background: var(--off-white);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: 0.3s;
+   }
+
+   .search-dropdown form:focus-within {
+      border-color: var(--accent-color);
+      background: var(--card-bg);
+   }
+
+   .search-dropdown input {
+      width: 100%;
+      border: none;
+      padding: 12px 15px;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      font-family:'Josefin Sans', sans-serif;
+      color: var(--text-color);
+   }
+
+   .search-dropdown button {
+      background: var(--button-bg);
+      color: var(--header-text);
+      border: none;
+      padding: 0 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 14px;
+   }
+
+   .search-dropdown button:hover {
+      background: var(--button-hover);
+   }
+
+   /* User Dropdown */
+   .user-menu-wrap {
+      position: relative;
+   }
+
+   .user-dropdown {
+      position: absolute;
+      top: 40px;
+      right: -10px;
+      width: 200px;
+      background: var(--card-bg);
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(74, 52, 38, 0.15);
+      border-top: 3px solid var(--accent-color);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      z-index: 1000;
+      text-align: left;
+      border-radius: 0 0 10px 10px;
+   }
+
+   .user-dropdown.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+   }
+
+   .user-dropdown h4 {
+      margin: 0 0 15px;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--text-color);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 700;
+      letter-spacing: 1px;
+   }
+
+   .user-dropdown a {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--text-color);
+      text-decoration: none;
+      transition: 0.2s;
+      opacity: 0.8;
+   }
+
+   .user-dropdown a:hover {
+      padding-left: 5px;
+      opacity: 1;
+      color: var(--accent-color);
+   }
+
+   /* Mobile Menu Toggle */
+
+
+   @media (max-width: 1024px) {
+      .header-main {
+         padding: 0 20px;
+         height: 70px;
+      }
+
+      body {
+         padding-top: 70px !important;
+      }
+
+      .nav-links {
+         display: none;
+      }
+
+      .mobile-toggle {
+         display: block;
+      }
+
+      .logo h1 {
+         font-size: 20px;
+         letter-spacing: 2px;
+      }
+
+      .header-icons {
+         display: flex;
+         gap: 15px;
+      }
+
+      .header-icons .icon-wrap {
+         font-size: 18px;
+         color: var(--header-text);
+      }
+   }
+</style>
+
+<header class="header-main">
+   <div style="display: flex; align-items: center;">
+
+      <div class="logo"><a href="{% url 'home' %}">
+            <h1>BRIONI</h1>
+         </a></div>
+   </div>
+
+    <nav class="nav-links">
+       <div class="nav-item"><a href="{% url 'home' %}" class="nav-link">Home</a></div>
+       <div class="nav-item"><a href="{% url 'new_arrivals' %}" class="nav-link">New Arrivals</a></div>
+
+       <div class="nav-item men-menu">
+          <a href="{% url 'product_list' %}" class="nav-link">Men's <i class="fas fa-angle-down"
+                style="font-size:11px;"></i></a>
+          <div class="mega-menu">
+             <div class="mega-column">
+                <h3>Top Wear</h3>
+                <a href="{% url 'products_by_category' 'shirts' %}">Shirts</a>
+                <a href="{% url 'products_by_category' 't-shirts' %}">T-Shirts</a>
+                <a href="{% url 'products_by_category' 'sweatshirts' %}">Sweatshirts</a>
+             </div>
+             <div class="mega-column">
+                <h3>Bottom Wear</h3>
+                <a href="{% url 'products_by_category' 'jeans' %}">Jeans</a>
+                <a href="{% url 'products_by_category' 'trousers' %}">Trousers</a>
+                <a href="{% url 'products_by_category' 'cargo-pants' %}">Cargo Pants</a>
+             </div>
+             <div class="mega-column">
+                <h3>Suits & Ethnic</h3>
+                <a href="{% url 'products_by_category' 'suits' %}">Suits</a>
+                <a href="{% url 'products_by_category' 'blazers' %}">Blazers</a>
+             </div>
+          </div>
+       </div>
+
+       <div class="nav-item"><a href="{% url 'blog' %}" class="nav-link">Blog</a></div>
+
+       <div class="nav-item pages-menu">
+          <a href="#" class="nav-link">Pages <i class="fas fa-angle-down" style="font-size:11px;"></i></a>
+          <div class="dropdown">
+             <a href="{% url 'about' %}">About Us</a>
+             <a href="{% url 'contact' %}">Contact Us</a>
+             <a href="{% url 'faq' %}">FAQ</a>
+             {% if user.is_authenticated %}
+             <div style="border-top:1px solid var(--border-color); margin:5px 0;"></div>
+             <a href="{% url 'dashboard' %}">Dashboard</a>
+             <a href="{% url 'my_orders' %}">My Orders</a>
+             {% endif %}
+          </div>
+       </div>
+   </nav>
+
+   <div class="header-icons">
+      <div class="icon-wrap search-toggle" title="Search" onclick="toggleSearch(event)">
+         <i class="fas fa-search"></i>
+      </div>
+
+      <div class="user-menu-wrap">
+         <div class="icon-wrap" onclick="toggleUserMenu(event)" title="Account">
+            <i class="far fa-user"></i>
+         </div>
+
+          <div class="user-dropdown">
+              {% if user.is_authenticated %}
+              <h4>Hello, {{ user.first_name|default:user.username }}</h4>
+              <a href="{% url 'dashboard' %}">Dashboard</a>
+              <a href="{% url 'track_order' %}">Track Order</a>
+              <a href="{% url 'edit_profile' %}">Edit Profile</a>
+              <a href="{% url 'wishlist' %}">My Wishlist</a>
+              <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+              {% else %}
+              <h4>Account</h4>
+              <a href="{% url 'login' %}">Login</a>
+              <a href="{% url 'register' %}">Register</a>
+              {% endif %}
+          </div>
+      </div>
+
+      <a href="{% url 'wishlist' %}" class="icon-wrap" title="Wishlist">
+         <i class="far fa-heart"></i>
+      </a>
+
+      <a href="{% url 'cart' %}" class="icon-wrap" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+         {% if cart_count > 0 %}
+         <span class="badge">{{ cart_count }}</span>
+         {% endif %}
+      </a>
+   </div>
+</header>
+
+
+
+
+<!-- Search Box Dropdown -->
+<div class="search-dropdown" id="searchBox">
+   <form action="{% url 'search' %}" method="GET">
+      <input type="text" name="keyword" placeholder="Search products…" autocomplete="off">
+      <button type="submit"><i class="fas fa-search"></i></button>
+   </form>
+   <div id="searchResults"
+      style="display:none; position:absolute; top:100%; left:0; width:100%; background:var(--card-bg); border:1px solid var(--border-color); border-top:none; box-shadow:0 10px 20px rgba(0,0,0,0.1); max-height:400px; overflow-y:auto; z-index:1100;">
+   </div>
+</div>
+
+<script>
+   function toggleSearch(event) {
+      event.preventDefault(); event.stopPropagation();
+      var searchBox = document.getElementById("searchBox");
+      searchBox.classList.toggle("active");
+      if (searchBox.classList.contains("active")) searchBox.querySelector("input").focus();
+   }
+
+    function toggleUserMenu(event) {
+       event.stopPropagation();
+       const dropdown = document.querySelector('.user-dropdown');
+       if (dropdown) dropdown.classList.toggle('active');
+    }
+
+    // Close Dropdowns on Click Outside
+    document.addEventListener("click", function (event) {
+       var searchBox = document.getElementById("searchBox");
+       var searchIcon = document.querySelector(".search-toggle");
+       if (searchBox && !searchBox.contains(event.target) && !searchIcon.contains(event.target)) {
+          searchBox.classList.remove("active");
+       }
+
+       var userDrop = document.querySelector('.user-dropdown');
+       var userWrap = document.querySelector('.user-menu-wrap');
+       if (userDrop && userDrop.classList.contains('active') && !userWrap.contains(event.target)) {
+          userDrop.classList.remove('active');
+       }
+    });
+
+</script>
+
+
+<script>
+   (function () {
+      var lastY = window.scrollY || 0;
+      var header = document.querySelector('.header-main');
+      var ticking = false;
+      function onScroll() {
+         var y = window.scrollY || 0;
+         if (header) {
+            if (y > lastY + 10 && y > 100) header.classList.add('hide');
+            else if (y < lastY - 10) header.classList.remove('hide');
+         }
+         lastY = y;
+         ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+         if (!ticking) {
+            requestAnimationFrame(onScroll);
+            ticking = true;
+         }
+      }, { passive: true });
+   })();
+</script>
+
+
+<script>
+   document.addEventListener('DOMContentLoaded', () => {
+      // Live Search
+      const searchInput = document.querySelector('.search-dropdown input[name="keyword"]');
+      const resultsContainer = document.getElementById('searchResults');
+
+      if (searchInput && resultsContainer) {
+         let debounceTimeout;
+
+         searchInput.addEventListener('input', function () {
+            const query = this.value.trim();
+
+            // Clear previous timeout
+            clearTimeout(debounceTimeout);
+
+            // Debounce fetch request (wait 300ms)
+            debounceTimeout = setTimeout(() => {
+               fetch(`/store/search_suggestions/?keyword=${encodeURIComponent(query)}`)
+                  .then(response => response.json())
+                  .then(data => {
+                     if (data.results && data.results.length > 0) {
+                        const html = data.results.map(item => `
+                                    <a href="${item.url}" style="display: flex; align-items: center; padding: 10px; border-bottom: 1px solid var(--border-color); color: var(--text-color); text-decoration: none; transition: 0.2s;">
+                                    <img src="${item.image || 'https://via.placeholder.com/50'}" style="width: 40px; height: 50px; object-fit: cover; margin-right: 15px;">
+                                    <div>
+                                        <div style="font-size: 13px; font-weight: 500; color: var(--text-color);">${item.name}</div>
+                                        <div style="font-size: 12px; color: var(--text-color); opacity:0.7; display: flex; align-items: center; gap: 5px;">
+                                            <span style="font-weight: bold; color: var(--text-color);">₹${item.price}</span>
+                                            ${item.mrp && item.mrp > item.price ? `<span style="text-decoration: line-through; opacity: 0.7;">₹${item.mrp}</span>` : ''}
+                                            ${item.discount > 0 ? `<span style="color: #d9534f; font-size: 11px;">(${item.discount}% OFF)</span>` : ''}
+                                        </div>
+                                    </div>
+                                </a>
+                                `).join('');
+
+                        resultsContainer.innerHTML = html;
+                        resultsContainer.style.display = 'block';
+                     } else {
+                        resultsContainer.innerHTML = '<div style="padding: 15px; font-size: 13px; color: var(--text-color); opacity:0.7; text-align: center;">No results found</div>';
+                        resultsContainer.style.display = 'block';
+                     }
+                  })
+                  .catch(err => {
+                     console.error('Search error:', err);
+                  });
+            }, 300);
+         });
+         // Fetch all on focus (empty query)
+         searchInput.addEventListener('focus', function () {
+            fetch(`/store/search_suggestions/?keyword=`)
+               .then(r => r.json())
+               .then(data => {
+                  if (data.results && data.results.length > 0) {
+                     const html = data.results.map(item => `
+                        <a href="${item.url}" style="display: flex; align-items: center; padding: 10px; border-bottom: 1px solid var(--border-color); color: var(--text-color); text-decoration: none; transition: 0.2s;">
+                           <img src="${item.image || '/static/images/placeholder-product.jpg'}" style="width: 40px; height: 50px; object-fit: cover; margin-right: 15px;">
+                           <div>
+                              <div style="font-size: 13px; font-weight: 500; color: var(--text-color);">${item.name}</div>
+                              <div style="font-size: 12px; color: var(--text-color); opacity:0.7;">
+                                 <span style="font-weight: bold; color: var(--text-color);">₹${item.price}</span>
+                              </div>
+                           </div>
+                        </a>`).join('');
+                     resultsContainer.innerHTML = html;
+                     resultsContainer.style.display = 'block';
+                  }
+               }).catch(() => { });
+         });
+         document.addEventListener('click', function (e) {
+            if (!searchInput.contains(e.target) && !resultsContainer.contains(e.target)) {
+               resultsContainer.style.display = 'none';
+            }
+         });
+      }
+   });
+</script>

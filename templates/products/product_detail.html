@@ -1,0 +1,1197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ single_product.name }} | Brioni</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;   /* Pure White primary background      */
+            --section-alt:   #F5F2EE;   /* Warm Cream alternate sections       */
+            --text-color:    #1A1A1A;   /* Near Black primary text             */
+            --text-muted:    #6B6560;   /* Warm Muted Gray secondary text      */
+            --accent-color:  #D0C8BE;   /* Soft Greige borders and accents     */
+            --button-bg:     #1A1A1A;   /* Dark button background              */
+            --button-text:   #FFFFFF;   /* White button text                   */
+            --button-hover:  #2C2825;   /* Deep Warm Brown-Black hover         */
+            --card-bg:       #FFFFFF;   /* Card backgrounds                    */
+            --border-color:  #E8E2DB;   /* Hairline border very light greige   */
+            --header-bg:     #FFFFFF;   /* Header background pure white        */
+            --header-text:   #1A1A1A;   /* Header text near black              */
+            --input-bg:      #FFFFFF;
+
+            /* Legacy aliases for backward compatibility */
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+
+            /* Typography */
+            --font-main:     'Josefin Sans', sans-serif;
+        }
+
+
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family:'Josefin Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+
+        .header-main {
+            height: 90px;
+            padding: 0 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            z-index: 1000;
+            background: var(--header-bg);
+        }
+
+        .logo h1 {
+            font-size: 34px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 45px;
+            height: 100%;
+            align-items: center;
+        }
+
+        .nav-item {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: var(--text-color);
+            font-weight: 600;
+            padding: 35px 0;
+        }
+
+        .nav-item:hover .nav-link {
+            color: #000;
+            border-bottom: 3px solid var(--accent-color);
+            color: var(--text-color);
+        }
+
+
+        .mega-menu {
+            position: absolute;
+            top: 90px;
+            left: -300px;
+            /* transform: translateX(-50%); */
+            width: 1200px;
+            background: #fff;
+            border-top: 2px solid #000;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .men-menu:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mega-column {
+            width: 23%;
+        }
+
+        .mega-column h3 {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+
+        .mega-column a {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            padding: 6px 0;
+        }
+
+        .mega-column a:hover {
+            color: #000;
+            padding-left: 5px;
+        }
+
+
+        .dropdown {
+            position: absolute;
+            top: 90px;
+            left: 0;
+            width: 200px;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-top: 2px solid #000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 999;
+        }
+
+        .pages-menu:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 20px;
+            font-size: 14px;
+            color: #555;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .dropdown a:hover {
+            background: #f5f5f5;
+            color: #000;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 25px;
+            font-size: 18px;
+        }
+
+
+        .detail-wrapper {
+            max-width: 1300px;
+            margin: 40px auto 80px;
+            padding: 0 40px;
+            display: flex;
+            gap: 60px;
+        }
+
+
+        .detail-gallery {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+            cursor: crosshair;
+        }
+
+        .main-image:hover img {
+            transform: scale(1.5);
+        }
+
+
+        .detail-info {
+            flex: 1;
+            padding-top: 10px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .product-title {
+            font-size: 40px;
+            font-weight: 600;
+            margin: 0 0 15px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            letter-spacing: 1px;
+            color: var(--charcoal);
+            text-decoration: none;
+        }
+
+        .product-price {
+            font-size: 28px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* Sale or New Badge */
+        .badge-premium {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: var(--white);
+            padding: 5px 15px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+            border-radius: 20px;
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .stock-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .stock-badge {
+            padding: 6px 12px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .stock-in {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .stock-out {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .stock-low {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+
+        .product-specs {
+            margin: 30px 0;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: var(--text-color);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .spec-value {
+            color: var(--text-color);
+        }
+
+
+        .option-title {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .size-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .js-color-bg.active {
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+
+        .size-box {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .size-box:hover {
+            border-color: #000;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"]:checked+.size-box {
+            background: var(--accent-color);
+            color: var(--card-bg);
+            border-color: var(--accent-color);
+        }
+
+
+        .btn-add-cart {
+            display: block;
+            width: 100%;
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 18px 0;
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 2px;
+            border: 1px solid var(--charcoal);
+            cursor: pointer;
+            transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .btn-whatsapp {
+            display: block;
+            width: 100%;
+            background: #fff;
+            color: #25D366;
+            padding: 16px 0;
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 2px;
+            border: 1px solid #25D366;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #25D366;
+            color: #fff;
+        }
+
+
+        .review-section {
+            max-width: 900px;
+            margin: 0 auto 80px;
+            border-top: 1px solid #eee;
+            padding-top: 50px;
+            text-align: center;
+        }
+
+
+
+
+        /* Accordion Styles */
+        .accordion-wrapper {
+            margin-top: 40px;
+            border-top: 2px solid var(--border-color);
+            background: var(--bg-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .accordion-item {
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+        }
+
+        .accordion-item:hover {
+            background: var(--off-white);
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-color);
+        }
+
+        .accordion-icon {
+            font-size: 10px;
+            transition: transform 0.3s ease;
+            color: var(--taupe);
+        }
+
+        .accordion-content {
+            display: none;
+            padding-top: 20px;
+            font-size: 14px;
+            color: #666;
+            line-height: 2;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .accordion-content strong {
+            color: #000;
+            font-weight: 600;
+        }
+    </style>
+    <style>
+        .card {
+            border: 1px solid transparent;
+            transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            padding-bottom: 10px;
+            background: var(--card-bg);
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 30px rgba(214, 206, 194, 0.4);
+            transform: translateY(-5px);
+            border: 1px solid rgba(214, 206, 194, 0.2);
+        }
+
+        .card-img-wrap {
+            position: relative;
+            height: 380px;
+            overflow: hidden;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .card:hover .card-img-wrap img {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+
+        .card-actions {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.4s;
+        }
+
+        .card:hover .card-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+            color: var(--charcoal);
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background: var(--charcoal);
+            color: var(--gold);
+        }
+
+        .card-add-cart-btn {
+            display: inline-block;
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 12px 25px;
+            font-size: 13px;
+            text-transform: uppercase;
+            text-decoration: none;
+            margin-top: 15px;
+            width: 80%;
+            text-align: center;
+            letter-spacing: 1px;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            border-radius: 4px;
+        }
+
+        .card:hover .card-add-cart-btn {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .card-add-cart-btn:hover {
+            background: var(--gold);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .related-product-cat {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #b38b59;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .related-product-title {
+            font-size: 16px;
+            margin: 10px 0;
+            line-height: 1.4;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: block;
+            color: var(--text-color) !important;
+            text-decoration: none !important;
+        }
+
+        .related-product-title:hover {
+            color: #000 !important;
+            text-decoration: none !important;
+        }
+
+        /* Premium Review Section Styles */
+        .review-section-wrapper {
+            max-width: 1200px;
+            margin: 0 auto 100px;
+            padding: 80px 40px;
+            background: #fff;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .review-section-title {
+            text-align: center;
+            font-weight: 400;
+            font-size: 28px;
+            margin-bottom: 60px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+        }
+
+        @media (max-width: 900px) {
+            .review-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .review-form-card {
+            background: #fdfdfd;
+            padding: 40px;
+            border: 1px solid #f0f0f0;
+            border-radius: 4px;
+        }
+
+        .review-form-card h4 {
+            margin: 0 0 30px;
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .review-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e5e5e5;
+            font-family:'Josefin Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            transition: border-color 0.3s ease;
+            margin-bottom: 20px;
+            border-radius: 2px;
+        }
+
+        .review-input:focus {
+            border-color: #000;
+        }
+
+        .review-submit-btn {
+            background: var(--charcoal);
+            color: #fff;
+            border: none;
+            padding: 16px 30px;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            border-radius: 2px;
+        }
+
+        .review-submit-btn:hover {
+            background: var(--gold);
+        }
+
+        .review-list-wrapper h4 {
+            margin: 0 0 30px;
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--charcoal);
+            display: inline-block;
+        }
+
+        .review-item {
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .review-item:hover {
+            box-shadow: 0 8px 25px rgba(74, 52, 38, 0.08);
+            transform: translateY(-2px);
+            border-color: var(--taupe);
+        }
+
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .review-author {
+            font-weight: 700;
+            text-transform: capitalize;
+            font-size: 15px;
+            color: var(--charcoal);
+        }
+
+        .review-date {
+            color: var(--taupe);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 13px;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .review-title {
+            margin: 0 0 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .review-text {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.75;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'includes/header.html' %}
+
+    <div
+        style="padding: 20px 50px; font-size: 12px; color: var(--text-color); opacity: 0.8; text-transform: uppercase;">
+        <a href="{% url 'home' %}">Home</a> / {{ single_product.category }} /
+        <span style="color:var(--text-color); font-weight: 600; opacity: 1;">
+            {{ single_product.name }}
+        </span>
+    </div>
+
+    <div class="detail-wrapper">
+
+        <div class="detail-gallery">
+            <div class="main-image">
+                {% with product_images=single_product.images.all %}
+                {% if product_images %}
+                <img src="{{ product_images.0.image.url }}" id="mainImg" alt="{{ product_images.0.alt_text|default:single_product.name }}">
+                {% elif single_product.image %}
+                <img src="{{ single_product.image.url }}" id="mainImg" alt="{{ single_product.name }}">
+                {% else %}
+                <div style="color:#ccc;">No Image</div>
+                {% endif %}
+                {% endwith %}
+            </div>
+            {% with product_images=single_product.images.all %}
+            {% if product_images|length > 1 %}
+            <div style="display:flex; gap:10px; margin-top:15px; justify-content:center;">
+                {% for img in product_images %}
+                <img src="{{ img.image.url }}" 
+                     onclick="document.getElementById('mainImg').src='{{ img.image.url }}'" 
+                     alt="{{ img.alt_text|default:single_product.name }}"
+                     style="width:70px; height:70px; object-fit:contain; cursor:pointer; border:1px solid #eee; padding:5px; transition:border-color 0.3s;"
+                     onmouseover="this.style.borderColor='#000'"
+                     onmouseout="this.style.borderColor='#eee'">
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+        </div>
+
+        <div class="detail-info">
+            <h1 class="product-title">{{ single_product.name }}</h1>
+            <div class="product-price">
+                ₹{{ single_product.price }}
+            </div>
+
+
+            <div class="stock-status">
+                {% if stock_state == 'in' %}
+                <span class="stock-badge stock-in">In Stock</span>
+                <span style="color: #666; font-size: 13px;">{{ single_product.stock }} items available</span>
+                {% elif stock_state == 'low' %}
+                <span class="stock-badge stock-low">Low Stock</span>
+                <span style="color: #666; font-size: 13px;">Only {{ single_product.stock }} left</span>
+                {% else %}
+                <span class="stock-badge stock-out">Out of Stock</span>
+                <span style="color: #666; font-size: 13px;">Currently unavailable</span>
+                {% endif %}
+            </div>
+
+            <form action="{% url 'add_cart' single_product.id %}" method="POST">
+                {% csrf_token %}
+                {% if color_variants %}
+                <div style="margin-bottom: 20px;" class="color-options">
+                    <span class="option-title">Select Color</span>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        {% for v in color_variants %}
+                        <label title="{{ v.name }}" style="display:inline-flex; align-items:center; cursor:pointer;">
+                            <input type="radio" name="color_id" value="{{ v.id }}" {% if not v.in_stock %}disabled{% endif %} data-image="{% if v.image %}{{ v.image.url }}{% endif %}" required>
+                            <span class="js-color-bg"
+                                style="width:22px;height:22px;border-radius:50%;border:1px solid var(--border-color); display:inline-block; margin-left:6px;"
+                                data-bg="{{ v.color_code|default:'#fff' }}"></span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Size Selector: only for clothing/footwear — NEVER show for Watches, Belts, Wallets -->
+                {% if show_size_selector %}
+                <div style="margin-bottom: 30px;">
+                    <span class="option-title">Select Size</span>
+                    <div class="size-selector">
+                        {% if is_shoe_category %}
+                        <label><input type="radio" name="size" value="6" required>
+                            <div class="size-box">6</div>
+                        </label>
+                        <label><input type="radio" name="size" value="7">
+                            <div class="size-box">7</div>
+                        </label>
+                        <label><input type="radio" name="size" value="8">
+                            <div class="size-box">8</div>
+                        </label>
+                        <label><input type="radio" name="size" value="9">
+                            <div class="size-box">9</div>
+                        </label>
+                        <label><input type="radio" name="size" value="10">
+                            <div class="size-box">10</div>
+                        </label>
+                        {% else %}
+                        <label><input type="radio" name="size" value="S" required>
+                            <div class="size-box">S</div>
+                        </label>
+                        <label><input type="radio" name="size" value="M">
+                            <div class="size-box">M</div>
+                        </label>
+                        <label><input type="radio" name="size" value="L">
+                            <div class="size-box">L</div>
+                        </label>
+                        <label><input type="radio" name="size" value="XL">
+                            <div class="size-box">XL</div>
+                        </label>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if single_product.stock > 0 %}
+                <button type="submit" class="btn-add-cart">Add to Shopping Bag</button>
+                {% else %}
+                <button disabled class="btn-add-cart"
+                    style="background:#eee; color:#999; border:none; cursor:not-allowed;">Sold Out</button>
+                {% endif %}
+            </form>
+
+
+
+
+            <div class="accordion-wrapper">
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-align-left" style="margin-right: 8px; font-size: 12px;"></i>Product
+                            Description</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        {{ single_product.description }}
+                    </div>
+                </div>
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-shipping-fast" style="margin-right: 8px; font-size: 12px;"></i>Shipping &
+                            Returns</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <strong>Shipping:</strong> Free shipping on orders above ₹999. Standard delivery takes 3-5
+                        business days. Express delivery available.<br><br>
+                        <strong>Returns:</strong> 30-day return policy. Items must be unworn, unwashed, and in original
+                        packaging. Return shipping is free for defective items.
+                    </div>
+                </div>
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <span><i class="fas fa-heart" style="margin-right: 8px; font-size: 12px;"></i>Care
+                            Instructions</span>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        Machine wash cold with like colors. Do not bleach. Tumble dry low or hang dry. Iron on low heat
+                        if needed. Follow care label instructions for best results.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if related_products %}
+    <div class="related-products-section" style="max-width: 1300px; margin: 100px auto; padding: 0 40px;">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h3
+                style="font-weight: 400; font-size: 32px; margin-bottom: 10px; letter-spacing: 3px; text-transform: uppercase; position: relative; display: inline-block;">
+                You May Also Like
+            </h3>
+            <div style="width: 60px; height: 2px; background: var(--charcoal); margin: 15px auto;"></div>
+            <p style="font-size: 14px; color: #666; margin-top: 10px;">Discover more from this collection</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px;">
+            {% for product in related_products %}
+            <div class="card">
+                <div class="card-img-wrap">
+                    <a href="{{ product.get_url }}">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                        <img src="https://via.placeholder.com/300x400" alt="No Image">
+                        {% endif %}
+                    </a>
+
+                    {% if product.is_new %}
+                    <span class="badge-premium">New</span>
+                    {% endif %}
+
+                    <div class="card-actions">
+                        <a href="{% url 'product_detail' product.category.slug product.slug %}" class="action-btn"
+                            title="Quick View"><i class="far fa-eye"></i></a>
+                        <a href="{% url 'add_to_wishlist' product.id %}" class="action-btn" title="Wishlist"><i
+                                class="far fa-heart"></i></a>
+                        <a href="{% url 'add_cart' product.id %}" class="action-btn" title="Add to Cart"><i
+                                class="fas fa-shopping-bag"></i></a>
+                    </div>
+                </div>
+                <div style="padding: 15px; text-align: center;">
+                    <span class="related-product-cat">{{ product.category.category_name }}</span>
+                    <h3 style="margin: 0;">
+                        <a href="{{ product.get_url }}" class="related-product-title">{{ product.name }}</a>
+                    </h3>
+
+                    <div class="product-price">
+                        ₹{{ product.price }}
+                    </div>
+
+                    <a href="{% url 'add_cart' product.id %}" class="card-add-cart-btn">Add to Cart</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="review-section-wrapper">
+        <h3 class="review-section-title">Customer Reviews</h3>
+
+        <div class="review-grid">
+            <!-- Review Form Column -->
+            <div class="review-form-card">
+                <h4>Write a Review</h4>
+                {% if user.is_authenticated %}
+                <form action="{% url 'submit_review' single_product.id %}" method="POST">
+                    {% csrf_token %}
+                    <div>
+                        <label
+                            style="display: block; font-size: 11px; text-transform: uppercase; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; color: #555;">Rating</label>
+                        <select name="rating" required class="review-input">
+                            <option value="5">5 Stars - Excellent</option>
+                            <option value="4">4 Stars - Very Good</option>
+                            <option value="3">3 Stars - Good</option>
+                            <option value="2">2 Stars - Fair</option>
+                            <option value="1">1 Star - Poor</option>
+                        </select>
+                    </div>
+                    <div>
+                        <input type="text" name="subject" placeholder="Review Title" required class="review-input">
+                    </div>
+                    <div>
+                        <textarea name="review" placeholder="Describe your experience..." required rows="5"
+                            class="review-input"></textarea>
+                    </div>
+                    <button type="submit" class="review-submit-btn">Submit Review</button>
+                </form>
+                {% else %}
+                <div
+                    style="background: #f9f9f9; padding: 30px 20px; text-align: center; border: 1px dashed #ddd; border-radius: 4px;">
+                    <i class="far fa-user-circle" style="font-size: 32px; color: #ccc; margin-bottom: 15px;"></i>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 20px; line-height: 1.6;">You must be logged
+                        in to share your thoughts on this product.</p>
+                    <a href="{% url 'login' %}?next={{ request.path }}"
+                        style="display: inline-block; background: var(--charcoal); color: #fff; padding: 12px 25px; font-size: 12px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border-radius: 2px;">Login
+                        Now</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Customer Reviews List Column -->
+            <div class="review-list-wrapper">
+                <h4>Recent Reviews</h4>
+                {% if reviews %}
+                <div>
+                    {% for r in reviews %}
+                    <div class="review-item">
+                        <div class="review-meta">
+                            <span class="review-author">{{ r.user.first_name }} {{ r.user.last_name }}</span>
+                            <span class="review-date">{{ r.updated_at|date:"d M, Y" }}</span>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fa fa-star{% if r.rating < 1 %}-o{% endif %}"></i>
+                            <i class="fa fa-star{% if r.rating < 2 %}-o{% endif %}"></i>
+                            <i class="fa fa-star{% if r.rating < 3 %}-o{% endif %}"></i>
+                            <i class="fa fa-star{% if r.rating < 4 %}-o{% endif %}"></i>
+                            <i class="fa fa-star{% if r.rating < 5 %}-o{% endif %}"></i>
+                        </div>
+                        <h5 class="review-title">{{ r.subject }}</h5>
+                        <p class="review-text">{{ r.review }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div
+                    style="padding: 40px 20px; text-align: center; background: #fff; border: 1px solid #f0f0f0; border-radius: 4px;">
+                    <i class="far fa-comment-dots" style="font-size: 32px; color: #e0e0e0; margin-bottom: 15px;"></i>
+                    <p style="font-size: 15px; color: #888; margin: 0;">No reviews yet. Be the first to share your
+                        thoughts!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+
+    {% include 'includes/footer.html' %}
+
+    <script>
+        (function () {
+            const radios = document.querySelectorAll('input[name="color_id"]');
+            const mainImg = document.getElementById('mainImg');
+            if (radios && radios.length && mainImg) {
+                radios.forEach(r => {
+                    r.addEventListener('change', () => {
+                        const img = r.getAttribute('data-image');
+                        if (img) mainImg.src = img;
+                        document.querySelectorAll('.js-color-bg').forEach(s => s.classList.remove('active'));
+                        const lbl = r.closest('label');
+                        if (lbl) {
+                            const sw = lbl.querySelector('.js-color-bg');
+                            if (sw) sw.classList.add('active');
+                        }
+                    });
+                });
+            }
+            if (document.querySelectorAll('.js-color-bg').length > 0) {
+                document.querySelectorAll('.js-color-bg').forEach(span => {
+                    let bg = (span.getAttribute('data-bg') || '').trim();
+                    if (bg && !bg.startsWith('#')) {
+                        const hex = bg.replace(/^#/, '');
+                        if (/^[0-9a-fA-F]{3}$/.test(hex) || /^[0-9a-fA-F]{6}$/.test(hex)) {
+                            bg = '#' + hex;
+                        }
+                    }
+                    if (!bg || bg === '#fff' || bg === '#ffffff') {
+                        const label = span.closest('label');
+                        const name = (label && label.getAttribute('title') ? label.getAttribute('title') : '').toLowerCase().trim();
+                        const map = {
+                            'black': '#000000',
+                            'white': '#ffffff',
+                            'red': '#ff0000',
+                            'blue': '#0000ff',
+                            'green': '#008000',
+                            'grey': '#808080',
+                            'gray': '#808080',
+                            'brown': '#8b4513',
+                            'beige': '#f5f5dc',
+                            'navy': '#000080',
+                            'maroon': '#800000'
+                        };
+                        if (map[name]) bg = map[name];
+                    }
+                    if (bg) span.style.backgroundColor = bg;
+                });
+                const container = document.querySelector('.color-options');
+                if (container) {
+                    container.addEventListener('click', function (e) {
+                        const label = e.target.closest('label');
+                        if (!label) return;
+                        const input = label.querySelector('input[name="color_id"]');
+                        if (input && !input.disabled) {
+                            input.checked = true;
+                            input.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                    });
+                }
+            }
+        })();
+        // JS for Accordion
+        function toggleAccordion(element) {
+            // Close all other items
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(item => {
+                if (item !== element) {
+                    item.querySelector('.accordion-content').style.display = 'none';
+                    item.querySelector('.accordion-icon').classList.replace('fa-chevron-up', 'fa-chevron-down');
+                }
+            });
+
+            // Toggle clicked item
+            const content = element.querySelector('.accordion-content');
+            const icon = element.querySelector('.accordion-icon');
+
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            } else {
+                content.style.display = 'block';
+                icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

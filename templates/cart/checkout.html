@@ -1,0 +1,320 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | Brioni</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;   /* Pure White primary background      */
+            --section-alt:   #F5F2EE;   /* Warm Cream alternate sections       */
+            --text-color:    #1A1A1A;   /* Near Black primary text             */
+            --text-muted:    #6B6560;   /* Warm Muted Gray secondary text      */
+            --accent-color:  #D0C8BE;   /* Soft Greige borders and accents     */
+            --button-bg:     #1A1A1A;   /* Dark button background              */
+            --button-text:   #FFFFFF;   /* White button text                   */
+            --button-hover:  #2C2825;   /* Deep Warm Brown-Black hover         */
+            --card-bg:       #FFFFFF;   /* Card backgrounds                    */
+            --border-color:  #E8E2DB;   /* Hairline border very light greige   */
+            --header-bg:     #FFFFFF;   /* Header background pure white        */
+            --header-text:   #1A1A1A;   /* Header text near black              */
+            --input-bg:      #FFFFFF;
+
+            /* Legacy aliases for backward compatibility */
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+
+            /* Typography */
+            --font-main:     'Josefin Sans', sans-serif;
+        }
+
+
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            margin: 0;
+            font-family:'Josefin Sans', sans-serif;
+        }
+
+        .checkout-wrapper {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .billing-form {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .order-summary {
+            flex: 1;
+            min-width: 300px;
+            background: #fafafa;
+            padding: 30px;
+            border: 1px solid #eee;
+            height: fit-content;
+        }
+
+        h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+            margin-bottom: 25px;
+            font-size: 1.4em;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            font-family:'Josefin Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            background: var(--input-bg, #fff);
+            color: var(--text-color);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+        }
+
+
+        .order-summary {
+            flex: 1;
+            min-width: 300px;
+            background: var(--card-bg);
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            height: fit-content;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--text-color);
+        }
+
+        .btn-place-order {
+            width: 100%;
+            background: var(--charcoal);
+            color: #fff;
+            padding: 15px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .btn-place-order:hover {
+            background: var(--gold);
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'includes/header.html' %}
+
+    <div class="checkout-wrapper">
+
+        <div class="billing-form">
+
+            <div
+                style="background: var(--card-bg); border: 1px dashed var(--accent-color); padding: 15px; margin-bottom: 25px; transition: 0.3s;">
+                <i class="fas fa-tag" style="margin-right: 8px;"></i>
+                Are you missing your coupon code ? <a href="javascript:void(0)" onclick="toggleCoupon()"
+                    style="font-weight: 600; text-decoration: underline; color: var(--accent-color);">Click here to
+                    add</a>
+
+                <div id="coupon-form-container"
+                    style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color);">
+                    <form action="{% url 'coupons:apply' %}" method="POST" style="display: flex; gap: 10px;">
+                        {% csrf_token %}
+                        <input type="text" name="code" placeholder="Enter Coupon Code" class="form-control"
+                            style="flex: 1;">
+                        <button type="submit" class="btn-apply-coupon"
+                            style="background: var(--accent-color); color: var(--card-bg); border: none; padding: 0 20px; cursor: pointer; text-transform: uppercase; font-size: 13px; font-weight: 600;">Apply</button>
+                    </form>
+                </div>
+            </div>
+
+            <h3>Billing Details</h3>
+            <form action="{% url 'place_order' %}" method="POST" novalidate>
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" class="form-control" required
+                            pattern="[A-Za-z][A-Za-z\s'.-]{1,}"
+                            title="Only letters, spaces, apostrophes, dots, and hyphens allowed">
+                    </div>
+                    <div class="form-col">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" class="form-control" required
+                            pattern="[A-Za-z][A-Za-z\s'.-]{1,}"
+                            title="Only letters, spaces, apostrophes, dots, and hyphens allowed">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Email Address</label>
+                        <input type="email" name="email" class="form-control" required
+                            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                            title="Please enter a valid email address">
+                    </div>
+                    <div class="form-col">
+                        <label>Phone Number</label>
+                        <input type="text" name="phone" class="form-control" required
+                            pattern="[0-9]{10}" maxlength="10"
+                            title="Phone number must be exactly 10 digits">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Address Line </label>
+                        <input type="text" name="address_line_1" class="form-control" required
+                            pattern="[A-Za-z0-9][A-Za-z0-9\s,.\-#/]{4,}"
+                            title="Min 5 chars; letters, numbers, spaces and ,.-#/">
+                    </div>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>City</label>
+                        <input type="text" name="city" class="form-control" required
+                            pattern="[A-Za-z][A-Za-z\s.-]{1,}" title="Only letters and spaces">
+                    </div>
+                    <div class="form-col">
+                        <label>State</label>
+                        <input type="text" name="state" class="form-control" required
+                            pattern="[A-Za-z][A-Za-z\s.-]{1,}" title="Only letters and spaces">
+                    </div>
+                    <div class="form-col">
+                        <label>Country</label>
+                        <input type="text" name="country" class="form-control" required
+                            pattern="[A-Za-z][A-Za-z\s.-]{1,}" title="Only letters and spaces">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Order Note (Optional)</label>
+                        <textarea name="order_note" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-place-order">Place Order</button>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h3>Your Order</h3>
+
+            {% for item in cart_items %}
+            <div class="summary-row"
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; opacity: 1;">
+                <span style="font-weight: 500; color: #1a1a1a; flex: 1; padding-right: 15px;">{{ item.product.name }}
+                    <small style="color: #888;">(x{{ item.quantity }})</small></span>
+                <span style="font-weight: 600;">₹{{ item.sub_total }}</span>
+            </div>
+            {% endfor %}
+
+            <div class="summary-row" style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 10px;">
+                <span>Tax</span>
+                <span>₹{{ tax }}</span>
+            </div>
+
+            {% if discount > 0%}
+            <div class="summary-row" style="color: green;">
+                <span>Discount</span>
+                <span>-₹{{ discount }}</span>
+            </div>
+            {% endif %}
+
+            <div class="total-row">
+                <span>Total</span>
+                <span>₹{{ grand_total }}</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% include 'includes/footer.html' %}
+
+    <script>
+        function toggleCoupon() {
+            var container = document.getElementById('coupon-form-container');
+            if (container.style.display === 'none') {
+                container.style.display = 'block';
+            } else {
+                container.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>

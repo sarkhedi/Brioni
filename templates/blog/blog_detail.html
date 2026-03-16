@@ -1,0 +1,356 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} | Brioni Journal{% endblock %}
+
+{% block content %}
+
+<!-- Standard Page Header (Breadcrumb Style) -->
+{% include 'includes/page_header.html' with title="The Journal" subtitle="Blog" bg_image="" %}
+
+<style>
+    :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;   /* Pure White primary background      */
+            --section-alt:   #F5F2EE;   /* Warm Cream alternate sections       */
+            --text-color:    #1A1A1A;   /* Near Black primary text             */
+            --text-muted:    #6B6560;   /* Warm Muted Gray secondary text      */
+            --accent-color:  #D0C8BE;   /* Soft Greige borders and accents     */
+            --button-bg:     #1A1A1A;   /* Dark button background              */
+            --button-text:   #FFFFFF;   /* White button text                   */
+            --button-hover:  #2C2825;   /* Deep Warm Brown-Black hover         */
+            --card-bg:       #FFFFFF;   /* Card backgrounds                    */
+            --border-color:  #E8E2DB;   /* Hairline border very light greige   */
+            --header-bg:     #FFFFFF;   /* Header background pure white        */
+            --header-text:   #1A1A1A;   /* Header text near black              */
+            --input-bg:      #FFFFFF;
+
+            /* Legacy aliases for backward compatibility */
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+
+            /* Typography */
+            --font-main:     'Josefin Sans', sans-serif;
+        }
+
+    .article-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 20px 120px;
+    }
+
+    /* Article Hero */
+    .article-header {
+        text-align: center;
+        margin-bottom: 60px;
+        padding-top: 60px;
+    }
+
+    .article-category {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--accent-color);
+        margin-bottom: 25px;
+    }
+
+    .article-title {
+        font-family:'Josefin Sans', sans-serif;
+        font-size: 36px;
+        font-weight: 600;
+        color: var(--text-color);
+        line-height: 1.3;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .article-meta {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #999;
+    }
+
+    .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .article-meta i {
+        color: var(--accent-color);
+    }
+
+    /* Featured Image */
+    .article-image {
+        margin-bottom: 70px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Content Typography */
+    .article-content {
+        font-size: 16px;
+        line-height: 2;
+        color: var(--text-color);
+        font-family:'Josefin Sans', sans-serif;
+    }
+
+    .article-content p {
+        margin-bottom: 35px;
+    }
+
+    .article-content h2 {
+        font-family:'Josefin Sans', sans-serif;
+        font-size: 24px;
+        font-weight: 600;
+        margin-top: 60px;
+        margin-bottom: 25px;
+        color: var(--dark-text);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .article-content blockquote {
+        font-size: 22px;
+        font-weight: 300;
+        color: var(--dark-text);
+        line-height: 1.6;
+        margin: 60px 0;
+        padding: 60px;
+        text-align: center;
+        background: var(--bg-soft);
+        border: 1px solid var(--border-color);
+        position: relative;
+    }
+
+    .article-content blockquote::before {
+        content: '"';
+        display: block;
+        font-size: 80px;
+        color: var(--primary-gold);
+        line-height: 1;
+        opacity: 0.3;
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+
+    /* Tags & Share */
+    .article-footer {
+        margin-top: 100px;
+        padding-top: 50px;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .article-tags {
+        display: flex;
+        gap: 12px;
+    }
+
+    .tag {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #999;
+        padding: 8px 18px;
+        border: 1px solid var(--border-color);
+        text-decoration: none;
+        transition: 0.4s;
+    }
+
+    .tag:hover {
+        border-color: var(--primary-gold);
+        color: var(--primary-gold);
+    }
+
+    .social-share {
+        display: flex;
+        gap: 20px;
+    }
+
+    .social-share a {
+        color: #999;
+        font-size: 16px;
+        transition: 0.4s;
+    }
+
+    .social-share a:hover {
+        color: var(--primary-gold);
+    }
+
+    /* Author Box */
+    .author-section {
+        margin-top: 80px;
+        background: var(--bg-soft);
+        padding: 50px;
+        border: 1px solid var(--border-color);
+        display: flex;
+        gap: 40px;
+        align-items: center;
+    }
+
+    .author-img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border: 1px solid var(--border-color);
+    }
+
+    .author-details h4 {
+        margin: 0 0 12px;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--dark-text);
+        font-weight: 700;
+    }
+
+    .author-details p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--light-text);
+        line-height: 1.8;
+    }
+
+    /* Navigation */
+    .post-nav {
+        margin-top: 80px;
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    .nav-btn {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        text-decoration: none;
+        transition: 0.4s;
+        flex: 1;
+    }
+
+    .nav-btn span.label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--primary-gold);
+        font-weight: 700;
+    }
+
+    .nav-btn span.title-link {
+        font-size: 14px;
+        color: var(--dark-text);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .nav-btn:hover span.title-link {
+        color: var(--primary-gold);
+    }
+
+    .nav-btn.next {
+        text-align: right;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .article-title {
+            font-size: 26px;
+        }
+
+        .author-section {
+            flex-direction: column;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .post-nav {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="article-container">
+
+    <!-- Article Header Info -->
+    <header class="article-header reveal">
+        <span class="article-category">Journal</span>
+        <h1 class="article-title">{{ post.title }}</h1>
+        <div class="article-meta">
+            <span><i class="far fa-calendar"></i> {{ post.created_at|date:"F d, Y" }}</span>
+            <span><i class="far fa-user"></i> {% if post.author %}{{ post.author.get_full_name|default:post.author.username }}{% else %}Brioni Team{% endif %}</span>
+            <span><i class="far fa-comments"></i> 0 Comments</span>
+        </div>
+    </header>
+
+    <!-- Featured Image -->
+    {% if post.image %}
+    <div class="article-image">
+        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+    </div>
+    {% endif %}
+
+    <!-- Article Content -->
+    <div class="article-content">
+        {{ post.content|linebreaks }}
+    </div>
+
+    <!-- Footer: Tags & Share -->
+    <div class="article-footer">
+        <div class="article-tags">
+            <a href="#" class="tag">Fashion</a>
+            <a href="#" class="tag">Lifestyle</a>
+            <a href="#" class="tag">Trends</a>
+        </div>
+
+    </div>
+
+    <!-- Author Box -->
+    <div class="author-section reveal">
+        <img src="https://ui-avatars.com/api/?name={% if post.author %}{{ post.author.username }}{% else %}Brioni%20Team{% endif %}&background=111&color=fff"
+            alt="Author" class="author-img">
+        <div class="author-details">
+            <h4>About Author</h4>
+            <p>Curating the finest in luxury fashion and lifestyle. Committed to bringing you timeless elegance and
+                modern trends through the Brioni Journal.</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="post-nav reveal">
+        <a href="{% url 'blog' %}" class="nav-btn">
+            <span class="label">Previous Story</span>
+            <span class="title-link">Back to Journal</span>
+        </a>
+        <a href="{% url 'blog' %}" class="nav-btn next">
+            <span class="label">Next Story</span>
+            <span class="title-link">Explore Trends</span>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

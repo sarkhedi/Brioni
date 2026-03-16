@@ -1,0 +1,847 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Payment | Brioni</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Brioni Italian Luxury - Quiet Elegance Palette */
+            --bg-color:      #FFFFFF;   /* Pure White primary background      */
+            --section-alt:   #F5F2EE;   /* Warm Cream alternate sections       */
+            --text-color:    #1A1A1A;   /* Near Black primary text             */
+            --text-muted:    #6B6560;   /* Warm Muted Gray secondary text      */
+            --accent-color:  #D0C8BE;   /* Soft Greige borders and accents     */
+            --button-bg:     #1A1A1A;   /* Dark button background              */
+            --button-text:   #FFFFFF;   /* White button text                   */
+            --button-hover:  #2C2825;   /* Deep Warm Brown-Black hover         */
+            --card-bg:       #FFFFFF;   /* Card backgrounds                    */
+            --border-color:  #E8E2DB;   /* Hairline border very light greige   */
+            --header-bg:     #FFFFFF;   /* Header background pure white        */
+            --header-text:   #1A1A1A;   /* Header text near black              */
+            --input-bg:      #FFFFFF;
+
+            /* Legacy aliases for backward compatibility */
+            --charcoal:      #1A1A1A;
+            --gold:          #D0C8BE;
+            --off-white:     #F5F2EE;
+            --white:         #FFFFFF;
+
+            /* Typography */
+            --font-main:     'Josefin Sans', sans-serif;
+        }
+
+
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            margin: 0;
+            font-family:'Josefin Sans', sans-serif;
+        }
+
+        .payment-wrapper {
+            max-width: 950px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+
+        .order-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .section-box {
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            border-radius: 2px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+        }
+
+        .section-header {
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .info-txt {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+
+        .payment-method {
+            flex: 1.4;
+            min-width: 350px;
+        }
+
+        .payment-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+
+        .payment-tabs {
+            display: flex;
+            background: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .tab-item {
+            flex: 1;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-color);
+            opacity: 0.6;
+            transition: 0.3s;
+            min-width: 120px;
+        }
+
+        .tab-item.active {
+            background: var(--card-bg);
+            color: var(--text-color);
+            opacity: 1;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .tab-item:hover {
+            color: var(--text-color);
+            opacity: 1;
+            background: var(--bg-color);
+        }
+
+
+        .tab-content {
+            padding: 40px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+
+        .qr-area {
+            text-align: center;
+        }
+
+        .qr-image {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .qr-image:hover {
+            border-color: #1a73e8;
+            box-shadow: 0 0 10px rgba(26, 115, 232, 0.3);
+        }
+
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-color);
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            border-radius: 0;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+            color: var(--text-color);
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-color);
+            background: var(--card-bg);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .card-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: #999;
+        }
+
+        .form-group-relative {
+            position: relative;
+        }
+
+        .error-message {
+            color: #d9534f;
+            font-size: 11px;
+            margin-top: 5px;
+            display: none;
+        }
+
+
+        .btn-pay {
+            width: 100%;
+            background: var(--button-bg);
+            color: #fff;
+            padding: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-pay:hover {
+            background: var(--button-hover);
+        }
+
+        .btn-pay-success {
+            background: #1a73e8;
+        }
+
+        .btn-pay-success:hover {
+            background: #1557b0;
+        }
+
+
+
+
+        .animation-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            animation: fadeInOverlay 0.3s ease-in;
+        }
+
+        @keyframes fadeInOverlay {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .gpay-loader {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: #e0e0e0;
+            stroke-width: 4;
+        }
+
+        .circle-fill {
+            fill: none;
+            stroke: #34A853;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-dasharray: 180;
+            stroke-dashoffset: 180;
+            transform-origin: center;
+            transform: rotate(-90deg);
+            transition: stroke-dashoffset 1s ease-in-out;
+        }
+
+        .check-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 40px;
+            height: 40px;
+            fill: #34A853;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition-delay: 0.8s;
+        }
+
+
+        .gpay-loader.success .circle-fill {
+            stroke-dashoffset: 0;
+        }
+
+        .gpay-loader.success .check-icon {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .success-text {
+            margin-top: 40px;
+            font-size: 20px;
+            font-weight: 500;
+            color: #202124;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: 0.5s;
+        }
+
+        .success-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .amount-paid {
+            font-size: 32px;
+            font-weight: bold;
+            color: #000;
+            margin-top: 10px;
+            opacity: 0;
+            transition: 0.5s;
+            transition-delay: 0.2s;
+        }
+
+        .amount-paid.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div style="background:#fff; border-bottom:1px solid #eee; padding:10px 20px;">
+        <a href="{% url 'home' %}" style="text-decoration:none; color:#000; font-weight:600;">
+            ← Home
+        </a>
+    </div>
+
+    <div class="payment-wrapper">
+        <div class="order-info">
+            <h2 style="text-transform: uppercase; letter-spacing: 2px; margin-bottom: 25px; font-weight: 400;">Order
+                Summary</h2>
+            <div class="section-box">
+                <div class="section-header">Ship To</div>
+                <p class="info-txt">
+                    <strong>{{ order.first_name }} {{ order.last_name }}</strong><br>
+                    {{ order.address_line_1 }}<br>
+                    {{ order.city }} - {{ order.country }}<br>
+                    {{ order.phone }}
+                </p>
+            </div>
+            <div class="section-box">
+                <div class="section-header">Totals</div>
+                <table style="width: 100%; font-size: 14px;">
+                    <tr>
+                        <td style="padding:5px 0; color:#666;">Subtotal</td>
+                        <td style="text-align: right;">₹{{ total }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:5px 0; color:#666;">Tax</td>
+                        <td style="text-align: right;">₹{{ tax }}</td>
+                    </tr>
+                    <tr style="font-size: 18px; font-weight: bold; border-top: 1px solid #eee;">
+                        <td style="padding-top: 15px;">Payable</td>
+                        <td style="text-align: right; padding-top: 15px;">₹{{ grand_total }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="payment-method">
+            <h2 style="text-transform: uppercase; letter-spacing: 2px; margin-bottom: 25px; font-weight: 400;">Make
+                Payment</h2>
+            <div class="payment-container">
+                <div class="payment-tabs">
+                    <div class="tab-item active" onclick="switchTab('qr')"><i class="fas fa-qrcode"></i> UPI</div>
+                    <div class="tab-item" onclick="switchTab('card')"><i class="far fa-credit-card"></i> Card</div>
+                    <div class="tab-item" onclick="switchTab('netbanking')"><i class="fas fa-university"></i> Net
+                        Banking</div>
+                    <div class="tab-item" onclick="switchTab('cod')"><i class="fas fa-money-bill-wave"></i> COD</div>
+                </div>
+
+                <div id="qr-content" class="tab-content active">
+                    <div class="qr-area">
+                        <p style="margin-bottom: 20px; font-weight: 600;">Scan with GPay / PhonePe / Paytm</p>
+                        <div style="position: relative; display: inline-block; cursor: pointer;"
+                            onclick="simulateUPIScan()">
+                            <img src="{% static 'images/qr-code.png' %}" alt="QR Code" class="qr-image"
+                                id="qr-code-image" style="transition: transform 0.3s;"
+                                onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=brioni@okicici%26pn=BrioniLuxury%26am={{ grand_total }}%26cu=INR'">
+                            <div id="scan-overlay"
+                                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(26, 115, 232, 0.9); display: none; align-items: center; justify-content: center; border-radius: 4px;">
+                                <div style="color: white; text-align: center;">
+                                    <i class="fas fa-check-circle" style="font-size: 40px; margin-bottom: 10px;"></i>
+                                    <p style="font-weight: bold; font-size: 14px;">QR Scanned!</p>
+                                    <p style="font-size: 12px;">Processing payment...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="margin: 15px 0; font-size: 12px; color: #666;">Click on QR code to simulate scanning
+                        </p>
+                        <button onclick="simulateUPIScan()" class="btn-pay btn-pay-success">
+                            <i class="fas fa-mobile-alt"></i> Pay ₹{{ grand_total }} via UPI
+                        </button>
+                    </div>
+                </div>
+
+                <div id="card-content" class="tab-content">
+                    <div class="form-group-relative">
+                        <label class="form-label">Card Number</label>
+                        <input type="text" id="card-number" class="form-input" placeholder="0000 0000 0000 0000"
+                            maxlength="19">
+                        <i class="fas fa-credit-card card-icon"></i>
+                        <div class="error-message" id="card-error">Please enter a valid 16-digit card number</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Name on Card</label>
+                            <input type="text" id="card-name" class="form-input" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="text" id="card-expiry" class="form-input" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CVV</label>
+                            <input type="text" id="card-cvv" class="form-input" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                    <button onclick="validateCardAndPay()" class="btn-pay">Pay ₹{{ grand_total }}</button>
+                </div>
+
+                <div id="netbanking-content" class="tab-content">
+                    <div class="form-group" style="margin-bottom: 25px;">
+                        <label class="form-label" style="margin-bottom: 15px;">Popular Banks</label>
+                        <div class="popular-banks"
+                            style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                            <label class="bank-radio"
+                                style="display: flex; align-items: center; padding: 12px; border: 1px solid var(--border-color); cursor: pointer; border-radius: 4px; transition: 0.2s;">
+                                <input type="radio" name="bank_popular" value="sbi" style="margin-right: 10px;">
+                                <span style="font-size: 13px; font-weight: 600;">SBI</span>
+                            </label>
+                            <label class="bank-radio"
+                                style="display: flex; align-items: center; padding: 12px; border: 1px solid var(--border-color); cursor: pointer; border-radius: 4px; transition: 0.2s;">
+                                <input type="radio" name="bank_popular" value="hdfc" style="margin-right: 10px;">
+                                <span style="font-size: 13px; font-weight: 600;">HDFC</span>
+                            </label>
+                            <label class="bank-radio"
+                                style="display: flex; align-items: center; padding: 12px; border: 1px solid var(--border-color); cursor: pointer; border-radius: 4px; transition: 0.2s;">
+                                <input type="radio" name="bank_popular" value="icici" style="margin-right: 10px;">
+                                <span style="font-size: 13px; font-weight: 600;">ICICI</span>
+                            </label>
+                            <label class="bank-radio"
+                                style="display: flex; align-items: center; padding: 12px; border: 1px solid var(--border-color); cursor: pointer; border-radius: 4px; transition: 0.2s;">
+                                <input type="radio" name="bank_popular" value="axis" style="margin-right: 10px;">
+                                <span style="font-size: 13px; font-weight: 600;">AXIS</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">All Banks</label>
+                        <select class="form-input" id="bank-select">
+                            <option value="">Select other bank</option>
+                            <option value="pnb">Punjab National Bank</option>
+                            <option value="bob">Bank of Baroda</option>
+                            <option value="kotak">Kotak Mahindra Bank</option>
+                            <option value="yes">YES Bank</option>
+                            <option value="union">Union Bank of India</option>
+                            <option value="indusind">IndusInd Bank</option>
+                            <option value="canara">Canara Bank</option>
+                        </select>
+                        <div class="error-message" id="bank-error" style="display: none;">Please select a bank</div>
+                    </div>
+
+                    <div class="form-group" id="netbanking-info"
+                        style="display: none; padding: 15px; background: var(--bg-color); border: 1px solid var(--border-color); border-left: 3px solid #1a73e8; margin-bottom: 20px;">
+                        <p style="font-size: 12px; color: var(--text-color); margin: 0; opacity: 0.8;">
+                            <i class="fas fa-info-circle"></i> You will be redirected to your bank's secure payment page
+                            logic.
+                        </p>
+                    </div>
+                    <button onclick="validateNetBankingAndPay()" class="btn-pay">
+                        <i class="fas fa-university"></i> Pay ₹{{ grand_total }} via Net Banking
+                    </button>
+                </div>
+
+                <!-- Wallet Removed -->
+
+                <div id="cod-content" class="tab-content">
+                    <div class="qr-area"
+                        style="text-align: left; padding: 20px; background: var(--bg-color); border: 1px dashed var(--border-color);">
+                        <h4 style="margin: 0 0 10px; font-size: 14px; text-transform: uppercase;">Cash on Delivery</h4>
+                        <p style="font-size: 13px; color: var(--text-color); margin-bottom: 20px; line-height: 1.6;">
+                            Pay securely with cash upon delivery.
+                            <br><strong>Note:</strong> Order verification might be required via phone call.
+                        </p>
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <i class="fas fa-shipping-fast"
+                                style="font-size: 24px; color: var(--accent-color); margin-right: 15px;"></i>
+                            <div>
+                                <div style="font-weight: bold; font-size: 13px;">Estimated Delivery</div>
+                                <div style="font-size: 12px; opacity: 0.8;">Within 5-7 Business Days</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="processCOD()" class="btn-pay">
+                        <i class="fas fa-check-circle"></i> Place Order (COD)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-overlay" class="animation-overlay">
+        <div id="gpay-loader" class="gpay-loader">
+            <svg viewBox="0 0 50 50">
+                <circle class="circle-bg" cx="25" cy="25" r="20"></circle>
+                <circle class="circle-fill" cx="25" cy="25" r="20"></circle>
+            </svg>
+            <svg class="check-icon" viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path>
+            </svg>
+        </div>
+
+        <div id="amount-text" class="amount-paid">₹{{ grand_total }}</div>
+        <div id="msg" class="success-text">Payment to Brioni Successful</div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(el => el.style.display = 'none');
+
+            // Deactivate all tabs
+            const tabs = document.querySelectorAll('.tab-item');
+            tabs.forEach(el => el.classList.remove('active'));
+
+            // Show selected
+            document.getElementById(tabName + '-content').style.display = 'block';
+
+            // Activate tab style
+            if (tabName === 'qr') tabs[0].classList.add('active');
+            else if (tabName === 'card') tabs[1].classList.add('active');
+            else if (tabName === 'netbanking') tabs[2].classList.add('active');
+            else if (tabName === 'cod') tabs[3].classList.add('active');
+        }
+
+        function validateCardAndPay() {
+            var cardNumber = document.getElementById('card-number').value.replace(/\s/g, '');
+            var cardName = document.getElementById('card-name').value;
+            var cardExpiry = document.getElementById('card-expiry').value;
+            var cardCvv = document.getElementById('card-cvv').value;
+            var errorMsg = document.getElementById('card-error');
+
+            // Enhanced Validation
+            if (!/^[0-9]{16}$/.test(cardNumber)) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = 'Invalid card number (16 digits required)';
+                return false;
+            }
+
+            if (!cardName || cardName.trim().length < 3) {
+                alert('Please enter valid cardholder name');
+                return false;
+            }
+
+            // Expiry Check (MM/YY)
+            if (!/^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(cardExpiry)) {
+                alert('Invalid expiry date format (MM/YY)');
+                return false;
+            }
+
+            // Simple Future Date Check
+            let parts = cardExpiry.split('/');
+            let month = parseInt(parts[0], 10);
+            let year = parseInt('20' + parts[1], 10);
+            let now = new Date();
+            let currentYear = now.getFullYear();
+            let currentMonth = now.getMonth() + 1;
+
+            if (year < currentYear || (year === currentYear && month < currentMonth)) {
+                alert('Card has expired');
+                return false;
+            }
+
+            if (!/^[0-9]{3,4}$/.test(cardCvv)) {
+                alert('Invalid CVV (3 or 4 digits)');
+                return false;
+            }
+
+            startPaymentAnimation('Payment via Card Successful');
+        }
+
+        function processCOD() {
+            startPaymentAnimation('Order Placed Successfully via COD');
+        }
+
+
+        document.getElementById('card-number').addEventListener('input', function (e) {
+            var value = this.value.replace(/\s/g, '');
+            var formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            this.value = formattedValue;
+
+
+            var digitsOnly = value.replace(/\D/g, '');
+            var errorMsg = document.getElementById('card-error');
+
+            if (digitsOnly.length > 0 && digitsOnly.length !== 16) {
+                errorMsg.style.display = 'block';
+            } else {
+                errorMsg.style.display = 'none';
+            }
+        });
+
+
+        document.getElementById('card-expiry').addEventListener('input', function (e) {
+            var value = this.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                this.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            } else {
+                this.value = value;
+            }
+        });
+
+
+        document.getElementById('card-cvv').addEventListener('input', function (e) {
+            this.value = this.value.replace(/\D/g, '');
+        });
+
+
+        // Old validateCardAndPay removed to use enhanced version above
+
+
+        function simulateUPIScan() {
+            var qrImage = document.getElementById('qr-code-image');
+            var scanOverlay = document.getElementById('scan-overlay');
+
+
+            qrImage.style.transform = 'scale(0.95)';
+            scanOverlay.style.display = 'flex';
+
+
+            setTimeout(function () {
+                scanOverlay.innerHTML = '<div style="color: white; text-align: center;"><i class="fas fa-check-circle" style="font-size: 40px; margin-bottom: 10px;"></i><p style="font-weight: bold; font-size: 14px;">Payment Successful!</p></div>';
+
+
+                setTimeout(function () {
+                    startPaymentAnimation();
+                }, 1000);
+            }, 2000);
+        }
+
+
+        function validateNetBankingAndPay() {
+            var bankSelect = document.getElementById('bank-select');
+            var bankRadio = document.querySelector('input[name="bank_popular"]:checked');
+            var bankError = document.getElementById('bank-error');
+
+            var selectedBank = '';
+
+            if (bankRadio) {
+                selectedBank = bankRadio.value;
+            } else if (bankSelect.value && bankSelect.value !== '') {
+                selectedBank = bankSelect.value;
+            }
+
+            if (selectedBank === '') {
+                bankError.style.display = 'block';
+                return false;
+            }
+
+            bankError.style.display = 'none';
+
+            var bankName = selectedBank.toUpperCase();
+            if (bankSelect.value === selectedBank && bankSelect.selectedIndex > 0) {
+                bankName = bankSelect.options[bankSelect.selectedIndex].text;
+            }
+
+            alert('Redirecting to ' + bankName + ' secure payment gateway...');
+            startPaymentAnimation();
+        }
+
+        // Add Logic to deselect radio if dropdown changed, and vice versa
+        document.addEventListener('DOMContentLoaded', function () {
+            var radios = document.getElementsByName('bank_popular');
+            var select = document.getElementById('bank-select');
+            var infoDiv = document.getElementById('netbanking-info');
+
+            radios.forEach(r => {
+                r.addEventListener('change', function () {
+                    if (this.checked) {
+                        select.value = ""; // Reset dropdown
+                        infoDiv.style.display = 'block';
+                    }
+                });
+            });
+
+            select.addEventListener('change', function () {
+                if (this.value) {
+                    radios.forEach(r => r.checked = false); // Reset radios
+                    infoDiv.style.display = 'block';
+                } else {
+                    infoDiv.style.display = 'none';
+                }
+            });
+        });
+
+
+        /* Validate Wallet Removed */
+
+        /* Old specific listener replaced by integrated logic in validateNetBankingAndPay block */
+
+        function startPaymentAnimation() {
+
+            var soundFile = "{% static 'sound.mp3' %}";
+            var fallbackUrls = [
+                "https://upload.wikimedia.org/wikipedia/commons/a/a5/Success_chime.wav"
+            ];
+
+            var audioIndex = 0;
+            function playSound() {
+                var audio;
+                if (audioIndex === 0) {
+
+                    audio = new Audio(soundFile);
+                } else {
+
+                    audio = new Audio(fallbackUrls[audioIndex - 1]);
+                }
+
+                audio.volume = 1.0;
+
+                var playPromise = audio.play();
+
+                if (playPromise !== undefined) {
+                    playPromise.then(function () {
+                        console.log("Sound Played Successfully!");
+                    }).catch(function (error) {
+                        console.log("Sound Failed, trying fallback...");
+                        audioIndex++;
+                        if (audioIndex <= fallbackUrls.length) {
+                            playSound();
+                        }
+                    });
+                } else {
+                    audioIndex++;
+                    if (audioIndex <= fallbackUrls.length) {
+                        playSound();
+                    }
+                }
+            }
+
+
+            playSound();
+
+
+            var overlay = document.getElementById('success-overlay');
+            var loader = document.getElementById('gpay-loader');
+            var msg = document.getElementById('msg');
+            var amt = document.getElementById('amount-text');
+
+            if (!overlay || !loader) {
+                console.error("Animation elements not found!");
+                return;
+            }
+
+            overlay.style.display = 'flex';
+
+
+            loader.classList.remove('success');
+            if (amt) amt.classList.remove('show');
+            if (msg) msg.classList.remove('show');
+
+
+            setTimeout(function () {
+                loader.classList.add('success');
+            }, 100);
+
+            setTimeout(function () {
+                if (amt) amt.classList.add('show');
+            }, 800);
+
+            setTimeout(function () {
+                if (msg) msg.classList.add('show');
+            }, 1200);
+
+
+            setTimeout(function () {
+                window.location.href = "{% url 'payments' order.order_number %}";
+            }, 3500);
+        }
+    </script>
+</body>
+
+</html>

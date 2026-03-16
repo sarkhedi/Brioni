@@ -1,0 +1,20 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.env
+
+# IDEs
+.idea/
+.vscode/
+
+# Database
+db.sqlite3
+
+# Media
+media/

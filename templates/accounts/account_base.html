@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+<style>
+    /* Account Layout Styles */
+
+    .account-wrapper {
+        padding: 60px 0;
+        background-color: var(--bg-color);
+        min-height: 80vh;
+    }
+
+    .account-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 40px;
+    }
+
+
+    .account-sidebar {
+        background: var(--card-bg);
+        padding: 30px;
+        border: 1px solid var(--border-color);
+        height: fit-content;
+        position: sticky;
+        top: 120px;
+        border-radius: 12px;
+    }
+
+    .user-info-brief {
+        text-align: center;
+        padding-bottom: 25px;
+        margin-bottom: 25px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .user-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--section-alt);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        font-size: 32px;
+        color: var(--button-bg);
+        overflow: hidden;
+        border: 2px solid var(--card-bg);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .user-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .user-name {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: var(--text-color);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .user-email {
+        font-size: 13px;
+        color: var(--text-color);
+        opacity: 0.6;
+    }
+
+    .account-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .account-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 15px;
+        font-size: 14px;
+        color: var(--text-color);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: var(--transition);
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .account-nav-item i {
+        font-size: 16px;
+        width: 20px;
+        text-align: center;
+    }
+
+    .account-nav-item:hover {
+        background-color: var(--section-alt);
+        color: var(--button-bg);
+        padding-left: 20px;
+    }
+
+    .account-nav-item.active {
+        background-color: var(--button-bg);
+        color: var(--white);
+    }
+
+    .account-nav-item.logout {
+        color: #c0392b;
+        margin-top: 20px;
+        border-top: 1px solid rgba(191, 174, 159, 0.3);
+        padding-top: 20px;
+        border-radius: 0;
+    }
+
+    .account-nav-item.logout:hover {
+        background-color: #fdf3f2;
+        color: #e74c3c;
+    }
+
+
+    .account-content {
+        background: var(--card-bg);
+        padding: 40px;
+        border: 1px solid var(--border-color);
+        min-height: 500px;
+        border-radius: 12px;
+    }
+
+    .account-page-title {
+        font-size: 24px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 35px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--button-bg);
+        display: inline-block;
+        color: var(--text-color);
+    }
+
+
+    @media (max-width: 992px) {
+        .account-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .account-sidebar {
+            position: static;
+        }
+
+    }
+
+    .alert-box {
+        padding: 15px;
+        margin-bottom: 25px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .alert-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+    }
+
+    .alert-error {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+    }
+
+    .alert-info {
+        color: #0c5460;
+        background-color: #d1ecf1;
+        border-color: #bee5eb;
+    }
+</style>
+{% block account_css %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+<div class="account-wrapper">
+    <div class="container">
+        <div class="account-grid">
+
+            <aside class="account-sidebar">
+                <div class="user-info-brief">
+                    <div class="user-avatar">
+                        {% if userprofile.profile_picture %}
+                        <img src="{{ userprofile.profile_picture.url }}" alt="{{ user.username }}">
+                        {% else %}
+                        <i class="far fa-user"></i>
+                        {% endif %}
+                    </div>
+                    <div class="user-name">{{ user.first_name|default:user.username }}</div>
+                    <div class="user-email">{{ user.email }}</div>
+                </div>
+
+                <nav class="account-nav">
+                    <a href="{% url 'dashboard' %}"
+                        class="account-nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                        <i class="fas fa-th-large"></i> Dashboard
+                    </a>
+                    <a href="{% url 'my_orders' %}"
+                        class="account-nav-item {% if request.resolver_match.url_name == 'my_orders' or request.resolver_match.url_name == 'order_detail' %}active{% endif %}">
+                        <i class="fas fa-shopping-bag"></i> My Orders
+                    </a>
+                    <a href="{% url 'wishlist' %}"
+                        class="account-nav-item {% if request.resolver_match.url_name == 'wishlist' %}active{% endif %}">
+                        <i class="fas fa-heart"></i> Wishlist
+                    </a>
+                    <a href="{% url 'edit_profile' %}"
+                        class="account-nav-item {% if request.resolver_match.url_name == 'edit_profile' %}active{% endif %}">
+                        <i class="fas fa-user-edit"></i> Edit Profile
+                    </a>
+                    <a href="{% url 'password_change' %}"
+                        class="account-nav-item {% if request.resolver_match.url_name == 'password_change' %}active{% endif %}">
+                        <i class="fas fa-lock"></i> Change Password
+                    </a>
+
+                    {% if user.is_superuser %}
+                    <a href="{% url 'manage_users' %}"
+                        class="account-nav-item {% if request.resolver_match.url_name == 'manage_users' %}active{% endif %}">
+                        <i class="fas fa-users-cog"></i> Manage Users
+                    </a>
+                    {% endif %}
+
+                    <form action="{% url 'logout' %}" method="post" id="logout-form" style="display: none;">
+                        {% csrf_token %}
+                    </form>
+                    <a href="javascript:void(0)" onclick="document.getElementById('logout-form').submit();"
+                        class="account-nav-item logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </aside>
+
+
+            <main class="account-content">
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert-box alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+                {% block account_content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</div>
+{% endblock %}
